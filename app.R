@@ -16,6 +16,14 @@ source(file.path("R", "aggregate_lp.R"))
 source(file.path("R", "aggregate_transport.R"))
 source(file.path("R", "aggregate_disaggregation.R"))
 
+# Assignment 4: facility layout and location modules
+source(file.path("R", "facility_fromto.R"))
+source(file.path("R", "facility_assignment.R"))
+source(file.path("R", "facility_craft.R"))
+source(file.path("R", "location_rating_breakeven.R"))
+source(file.path("R", "location_load_gravity.R"))
+source(file.path("R", "location_single_facility.R"))
+
 # Initial shared dataset
 initial_data <- c(
   120, 126, 123, 132, 138,
@@ -291,6 +299,48 @@ ui <- fluidPage(
         href = "#",
         onclick = "Shiny.setInputValue('active_page','aggregate_disaggregation',{priority:'event'}); return false;",
         "Disaggregation"
+      )),
+
+      tags$li(tags$div(
+        class = "menu-label",
+        style = "padding-top:22px; padding-bottom:6px;",
+        "FACILITY LAYOUT"
+      )),
+      tags$li(tags$a(
+        href = "#",
+        onclick = "Shiny.setInputValue('active_page','facility_fromto',{priority:'event'}); return false;",
+        "From-to Chart"
+      )),
+      tags$li(tags$a(
+        href = "#",
+        onclick = "Shiny.setInputValue('active_page','facility_assignment',{priority:'event'}); return false;",
+        "Assignment Model - Hungarian Method"
+      )),
+      tags$li(tags$a(
+        href = "#",
+        onclick = "Shiny.setInputValue('active_page','facility_craft',{priority:'event'}); return false;",
+        "Pairwise Exchange (CRAFT)"
+      )),
+
+      tags$li(tags$div(
+        class = "menu-label",
+        style = "padding-top:22px; padding-bottom:6px;",
+        "FACILITY LOCATION"
+      )),
+      tags$li(tags$a(
+        href = "#",
+        onclick = "Shiny.setInputValue('active_page','location_rating_breakeven',{priority:'event'}); return false;",
+        "Weighted Factor Rating & Break-even"
+      )),
+      tags$li(tags$a(
+        href = "#",
+        onclick = "Shiny.setInputValue('active_page','location_load_gravity',{priority:'event'}); return false;",
+        "Load-distance & Centre of Gravity"
+      )),
+      tags$li(tags$a(
+        href = "#",
+        onclick = "Shiny.setInputValue('active_page','location_single_facility',{priority:'event'}); return false;",
+        "Single New Facility"
       ))
     )
   ),
@@ -422,6 +472,30 @@ server <- function(input, output, session) {
 
       aggregate_disaggregation_ui("aggregate_disaggregation")
 
+    } else if (page == "facility_fromto") {
+
+      facility_fromto_ui("facility_fromto")
+
+    } else if (page == "facility_assignment") {
+
+      facility_assignment_ui("facility_assignment")
+
+    } else if (page == "facility_craft") {
+
+      facility_craft_ui("facility_craft")
+
+    } else if (page == "location_rating_breakeven") {
+
+      location_rating_breakeven_ui("location_rating_breakeven")
+
+    } else if (page == "location_load_gravity") {
+
+      location_load_gravity_ui("location_load_gravity")
+
+    } else if (page == "location_single_facility") {
+
+      location_single_facility_ui("location_single_facility")
+
     }
   })
   
@@ -437,6 +511,14 @@ server <- function(input, output, session) {
   aggregate_lp_server("aggregate_lp", shared_aggregate)
   aggregate_transport_server("aggregate_transport", shared_aggregate)
   aggregate_disaggregation_server("aggregate_disaggregation", shared_aggregate)
+
+  # Assignment 4 modules
+  facility_fromto_server("facility_fromto")
+  facility_assignment_server("facility_assignment")
+  facility_craft_server("facility_craft")
+  location_rating_breakeven_server("location_rating_breakeven")
+  location_load_gravity_server("location_load_gravity")
+  location_single_facility_server("location_single_facility")
 }
 
 shinyApp(ui = ui, server = server)

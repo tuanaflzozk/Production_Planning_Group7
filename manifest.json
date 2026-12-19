@@ -34,7 +34,7 @@
         "Maintainer": "Winston Chang <winston@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2025-02-15 00:50:02 UTC",
-        "Built": "R 4.6.1; ; 2026-10-28 02:02:13 UTC; windows",
+        "Built": "R 4.6.1; ; 2026-10-21 01:07:11 UTC; windows",
         "RemoteType": "standard",
         "RemotePkgRef": "R6",
         "RemoteRef": "R6",
@@ -62,10 +62,12 @@
         "Date/Publication": "2022-04-03 19:20:13 UTC",
         "Built": "R 4.6.1; ; 2026-08-19 11:46:07 UTC; windows",
         "RemoteType": "standard",
-        "RemotePkgRef": "RColorBrewer",
         "RemoteRef": "RColorBrewer",
+        "RemotePkgRef": "RColorBrewer",
         "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "1.1-3"
+        "RemoteReposName": "CRAN",
+        "RemotePkgPlatform": "x86_64-w64-mingw32",
+        "RemoteSha": "1.1-3"
       }
     },
     "Rcpp": {
@@ -93,7 +95,7 @@
         "Maintainer": "Dirk Eddelbuettel <edd@debian.org>",
         "Repository": "CRAN",
         "Date/Publication": "2026-07-05 08:30:08 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 02:02:16 UTC; windows",
+        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-21 01:07:13 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemotePkgRef": "Rcpp",
@@ -109,8 +111,8 @@
         "Package": "RcppArmadillo",
         "Type": "Package",
         "Title": "'Rcpp' Integration for the 'Armadillo' Templated Linear Algebra\nLibrary",
-        "Version": "15.6.2-1",
-        "Date": "2026-10-16",
+        "Version": "15.8.0-1",
+        "Date": "2026-11-22",
         "Authors@R": "c(person(\"Dirk\", \"Eddelbuettel\", role = c(\"aut\", \"cre\"), email = \"edd@debian.org\",\n                    comment = c(ORCID = \"0000-0001-6419-907X\")),\n             person(\"Romain\", \"Francois\", role = \"aut\",\n                    comment = c(ORCID = \"0000-0002-2444-4226\")),\n             person(\"Doug\", \"Bates\", role = \"aut\",\n                    comment = c(ORCID = \"0000-0001-8316-9503\")),\n             person(\"Binxiang\", \"Ni\", role = \"aut\"),\n             person(\"Conrad\", \"Sanderson\", role = \"aut\",\n                    comment = c(ORCID = \"0000-0002-0049-4501\")))",
         "Description": "'Armadillo' is a templated C++ linear algebra library aiming towards\n a good balance between speed and ease of use. It provides high-level syntax and\n functionality deliberately similar to Matlab. It is useful for algorithm development\n directly in C++, or quick conversion of research code into production environments.\n It provides efficient classes for vectors, matrices and cubes where dense and sparse\n matrices are supported. Integer, floating point and complex numbers are supported.\n A sophisticated expression evaluator (based on template meta-programming) automatically\n combines several operations to increase speed and efficiency. Dynamic evaluation\n automatically chooses optimal code paths based on detected matrix structures.\n Matrix decompositions are provided through integration with LAPACK, or one of its\n high performance drop-in replacements (such as 'MKL' or 'OpenBLAS'). It can\n automatically use 'OpenMP' multi-threading (parallelisation) to speed up\n computationally expensive operations.\n\n    The 'RcppArmadillo' package includes the header files from the 'Armadillo' library;\n users do not need to install 'Armadillo' itself in order to use 'RcppArmadillo'.\n Starting from release 15.0.0, the minimum compilation standard is C++14.\n\n    Since release 7.800.0, 'Armadillo' is licensed under Apache License 2; previous\n releases were under licensed as MPL 2.0 from version 3.800.0 onwards and LGPL-3\n prior to that; 'RcppArmadillo' (the 'Rcpp' bindings/bridge to Armadillo) is licensed\n under the GNU GPL version 2 or later, as is the rest of 'Rcpp'.",
         "License": "GPL (>= 2)",
@@ -125,18 +127,13 @@
         "Encoding": "UTF-8",
         "VignetteBuilder": "Rcpp",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-10-16 16:11:52 UTC; edd",
+        "Packaged": "2026-11-22 18:11:45 UTC; edd",
         "Author": "Dirk Eddelbuettel [aut, cre] (ORCID:\n    <https://orcid.org/0000-0001-6419-907X>),\n  Romain Francois [aut] (ORCID: <https://orcid.org/0000-0002-2444-4226>),\n  Doug Bates [aut] (ORCID: <https://orcid.org/0000-0001-8316-9503>),\n  Binxiang Ni [aut],\n  Conrad Sanderson [aut] (ORCID: <https://orcid.org/0000-0002-0049-4501>)",
         "Maintainer": "Dirk Eddelbuettel <edd@debian.org>",
         "Repository": "CRAN",
-        "Date/Publication": "2026-10-17 07:40:15 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 03:02:12 UTC; windows",
-        "Archs": "x64",
-        "RemoteType": "standard",
-        "RemotePkgRef": "RcppArmadillo",
-        "RemoteRef": "RcppArmadillo",
-        "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "15.6.2-1"
+        "Date/Publication": "2026-11-22 22:50:02 UTC",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-17 03:17:08 UTC; windows",
+        "Archs": "x64"
       }
     },
     "S7": {
@@ -145,15 +142,15 @@
       "description": {
         "Package": "S7",
         "Title": "An Object Oriented System Meant to Become a Successor to S3 and\nS4",
-        "Version": "0.2.2",
+        "Version": "1.0.1",
         "Authors@R": "c(\n    person(\"Object-Oriented Programming Working Group\", role = \"cph\"),\n    person(\"Davis\", \"Vaughan\", role = \"aut\"),\n    person(\"Jim\", \"Hester\", role = \"aut\",\n           comment = c(ORCID = \"0000-0002-2739-7082\")),\n    person(\"Tomasz\", \"Kalinowski\", role = \"aut\"),\n    person(\"Will\", \"Landau\", role = \"aut\"),\n    person(\"Michael\", \"Lawrence\", role = \"aut\"),\n    person(\"Martin\", \"Maechler\", role = \"aut\",\n           comment = c(ORCID = \"0000-0002-8685-9910\")),\n    person(\"Luke\", \"Tierney\", role = \"aut\"),\n    person(\"Hadley\", \"Wickham\", , \"hadley@posit.co\", role = c(\"aut\", \"cre\"),\n           comment = c(ORCID = \"0000-0003-4757-117X\"))\n  )",
         "Description": "A new object oriented programming system designed to be a\n    successor to S3 and S4. It includes formal class, generic, and method\n    specification, and a limited form of multiple dispatch. It has been\n    designed and implemented collaboratively by the R Consortium\n    Object-Oriented Programming Working Group, which includes\n    representatives from R-Core, 'Bioconductor', 'Posit'/'tidyverse', and\n    the wider R community.",
         "License": "MIT + file LICENSE",
         "URL": "https://rconsortium.github.io/S7/,\nhttps://github.com/RConsortium/S7",
         "BugReports": "https://github.com/RConsortium/S7/issues",
-        "Depends": "R (>= 3.5.0)",
-        "Imports": "utils",
-        "Suggests": "bench, callr, covr, knitr, methods, rmarkdown, testthat (>=\n3.2.0), tibble",
+        "Depends": "R (>= 4.2.0)",
+        "Imports": "methods, utils",
+        "Suggests": "bench, callr, covr, knitr, lifecycle, rmarkdown, testthat (>=\n3.3.0), tibble, withr",
         "VignetteBuilder": "knitr",
         "Config/build/compilation-database": "true",
         "Config/Needs/website": "sloop",
@@ -161,20 +158,22 @@
         "Config/testthat/parallel": "TRUE",
         "Config/testthat/start-first": "external-generic",
         "Encoding": "UTF-8",
-        "RoxygenNote": "7.3.3",
+        "Config/roxygen2/version": "8.1.1",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-04-20 21:37:20 UTC; hadleywickham",
+        "Packaged": "2026-12-04 19:49:01 UTC; hadleywickham",
         "Author": "Object-Oriented Programming Working Group [cph],\n  Davis Vaughan [aut],\n  Jim Hester [aut] (ORCID: <https://orcid.org/0000-0002-2739-7082>),\n  Tomasz Kalinowski [aut],\n  Will Landau [aut],\n  Michael Lawrence [aut],\n  Martin Maechler [aut] (ORCID: <https://orcid.org/0000-0002-8685-9910>),\n  Luke Tierney [aut],\n  Hadley Wickham [aut, cre] (ORCID:\n    <https://orcid.org/0000-0003-4757-117X>)",
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
         "Repository": "CRAN",
-        "Date/Publication": "2026-04-22 11:00:10 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 02:02:09 UTC; windows",
+        "Date/Publication": "2026-12-04 23:10:13 UTC",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-17 02:09:52 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
-        "RemotePkgRef": "S7",
         "RemoteRef": "S7",
+        "RemotePkgRef": "S7",
         "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "0.2.2"
+        "RemoteReposName": "CRAN",
+        "RemotePkgPlatform": "x86_64-w64-mingw32",
+        "RemoteSha": "1.0.1"
       }
     },
     "base64enc": {
@@ -236,7 +235,7 @@
         "Maintainer": "Carson Sievert <carson@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2026-08-04 00:40:02 UTC",
-        "Built": "R 4.6.1; ; 2026-10-28 03:46:59 UTC; windows",
+        "Built": "R 4.6.1; ; 2026-10-21 02:52:42 UTC; windows",
         "RemoteType": "standard",
         "RemotePkgRef": "bslib",
         "RemoteRef": "bslib",
@@ -268,7 +267,7 @@
         "Maintainer": "Winston Chang <winston@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2024-05-16 09:50:11 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 03:02:08 UTC; windows",
+        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-21 02:09:53 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemotePkgRef": "cachem",
@@ -301,7 +300,7 @@
         "Maintainer": "Jennifer Bryan <jenny@stat.ubc.ca>",
         "Repository": "CRAN",
         "Date/Publication": "2016-07-27 03:17:48",
-        "Built": "R 4.6.1; ; 2026-10-28 04:13:41 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-12-17 04:54:28 UTC; windows",
         "RemoteType": "standard",
         "RemoteRef": "cellranger",
         "RemotePkgRef": "cellranger",
@@ -337,13 +336,77 @@
         "Maintainer": "Gábor Csárdi <gabor@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2026-04-09 09:50:18 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 02:02:15 UTC; windows",
+        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-21 01:07:12 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemotePkgRef": "cli",
         "RemoteRef": "cli",
         "RemoteRepos": "https://cran.rstudio.com",
         "RemoteSha.Version": "3.6.6"
+      }
+    },
+    "clue": {
+      "Source": "CRAN",
+      "Repository": "https://cran.rstudio.com",
+      "description": {
+        "Package": "clue",
+        "Version": "0.3-68",
+        "Encoding": "UTF-8",
+        "Title": "Cluster Ensembles",
+        "Description": "CLUster Ensembles.",
+        "Authors@R": "c(person(\"Kurt\", \"Hornik\", role = c(\"aut\", \"cre\"),\n                    email = \"Kurt.Hornik@R-project.org\",\n\t\t    comment = c(ORCID = \"0000-0003-4198-9911\")),\n             person(\"Walter\", \"Böhm\", role = \"ctb\"))",
+        "License": "GPL-2",
+        "Depends": "R (>= 3.2.0)",
+        "Imports": "stats, cluster, graphics, methods",
+        "Suggests": "e1071, lpSolve (>= 5.5.7), quadprog (>= 1.4-8), relations",
+        "Enhances": "RWeka, ape, cba, cclust, flexclust, flexmix, kernlab, mclust,\nmovMF, modeltools",
+        "NeedsCompilation": "yes",
+        "Packaged": "2026-03-26 14:54:57 UTC; hornik",
+        "Author": "Kurt Hornik [aut, cre] (ORCID: <https://orcid.org/0000-0003-4198-9911>),\n  Walter Böhm [ctb]",
+        "Maintainer": "Kurt Hornik <Kurt.Hornik@R-project.org>",
+        "Repository": "CRAN",
+        "Date/Publication": "2026-03-26 15:56:36 UTC",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-17 02:12:50 UTC; windows",
+        "Archs": "x64",
+        "RemoteType": "standard",
+        "RemotePkgRef": "clue",
+        "RemoteRef": "clue",
+        "RemoteRepos": "https://cran.rstudio.com",
+        "RemoteSha.Version": "0.3-68"
+      }
+    },
+    "cluster": {
+      "Source": "CRAN",
+      "Repository": "https://cran.rstudio.com",
+      "description": {
+        "Package": "cluster",
+        "Version": "2.1.8.2",
+        "VersionNote": "Last CRAN: 2.1.8.1 on 2025-03-11; 2.1.8 on 2024-12-10;\n2.1.7 on 2024-12-06; 2.1.6 on 2023-11-30;",
+        "Date": "2026-02-03",
+        "Priority": "recommended",
+        "Title": "\"Finding Groups in Data\": Cluster Analysis Extended Rousseeuw et\nal.",
+        "Description": "Methods for Cluster analysis.  Much extended the original from\n\tPeter Rousseeuw, Anja Struyf and Mia Hubert,\n\tbased on Kaufman and Rousseeuw (1990) \"Finding Groups in Data\".",
+        "Maintainer": "Martin Maechler <maechler@stat.math.ethz.ch>",
+        "Authors@R": "c(person(\"Martin\",\"Maechler\", role = c(\"aut\",\"cre\"),\n\t   email=\"maechler@stat.math.ethz.ch\", comment = c(ORCID = \"0000-0002-8685-9910\"))\n ,person(\"Peter\", \"Rousseeuw\", role=\"aut\", email=\"peter.rousseeuw@kuleuven.be\",\n         comment = c(\"Fortran original\", ORCID = \"0000-0002-3807-5353\"))\n ,person(\"Anja\", \"Struyf\", role=\"aut\", comment= \"S original\")\n ,person(\"Mia\", \"Hubert\", role=\"aut\", email= \"Mia.Hubert@uia.ua.ac.be\",\n         comment = c(\"S original\", ORCID = \"0000-0001-6398-4850\"))\n ,person(\"Kurt\", \"Hornik\", role=c(\"trl\", \"ctb\"),\n         email=\"Kurt.Hornik@R-project.org\",\n         comment=c(\"port to R; maintenance(1999-2000)\", ORCID=\"0000-0003-4198-9911\"))\n ,person(\"Matthias\", \"Studer\", role=\"ctb\")\n ,person(\"Pierre\", \"Roudier\", role=\"ctb\")\n ,person(\"Juan\",   \"Gonzalez\", role=\"ctb\")\n ,person(\"Kamil\",  \"Kozlowski\", role=\"ctb\")\n ,person(\"Erich\",  \"Schubert\", role=\"ctb\", comment = c(\"fastpam options for pam()\",\n                                                       ORCID = \"0000-0001-9143-4880\"))\n ,person(\"Keefe\",  \"Murphy\", role=\"ctb\", comment = \"volume.ellipsoid({d >= 3})\")\n #not yet ,person(\"Fischer-Rasmussen\", \"Kasper\", role = \"ctb\", comment = \"Gower distance for CLARA\")\n )",
+        "Depends": "R (>= 3.5.0)",
+        "Imports": "graphics, grDevices, stats, utils",
+        "Suggests": "MASS, Matrix",
+        "SuggestsNote": "MASS: two examples using cov.rob() and mvrnorm(); Matrix\ntools for testing",
+        "Enhances": "mvoutlier, fpc, ellipse, sfsmisc",
+        "EnhancesNote": "xref-ed in man/*.Rd",
+        "LazyLoad": "yes",
+        "LazyData": "yes",
+        "ByteCompile": "yes",
+        "BuildResaveData": "no",
+        "License": "GPL (>= 2)",
+        "URL": "https://svn.r-project.org/R-packages/trunk/cluster/",
+        "NeedsCompilation": "yes",
+        "Packaged": "2026-02-03 16:28:08 UTC; maechler",
+        "Author": "Martin Maechler [aut, cre] (ORCID:\n    <https://orcid.org/0000-0002-8685-9910>),\n  Peter Rousseeuw [aut] (Fortran original, ORCID:\n    <https://orcid.org/0000-0002-3807-5353>),\n  Anja Struyf [aut] (S original),\n  Mia Hubert [aut] (S original, ORCID:\n    <https://orcid.org/0000-0001-6398-4850>),\n  Kurt Hornik [trl, ctb] (port to R; maintenance(1999-2000), ORCID:\n    <https://orcid.org/0000-0003-4198-9911>),\n  Matthias Studer [ctb],\n  Pierre Roudier [ctb],\n  Juan Gonzalez [ctb],\n  Kamil Kozlowski [ctb],\n  Erich Schubert [ctb] (fastpam options for pam(), ORCID:\n    <https://orcid.org/0000-0001-9143-4880>),\n  Keefe Murphy [ctb] (volume.ellipsoid({d >= 3}))",
+        "Repository": "CRAN",
+        "Date/Publication": "2026-02-05 07:40:12 UTC",
+        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-06-24 08:32:11 UTC; windows",
+        "Archs": "x64"
       }
     },
     "colorspace": {
@@ -372,13 +435,15 @@
         "Maintainer": "Achim Zeileis <Achim.Zeileis@R-project.org>",
         "Repository": "CRAN",
         "Date/Publication": "2026-10-08 07:50:16 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 02:02:15 UTC; windows",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-17 02:09:58 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
-        "RemotePkgRef": "colorspace",
         "RemoteRef": "colorspace",
+        "RemotePkgRef": "colorspace",
         "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "2.1-4"
+        "RemoteReposName": "CRAN",
+        "RemotePkgPlatform": "x86_64-w64-mingw32",
+        "RemoteSha": "2.1-4"
       }
     },
     "commonmark": {
@@ -404,7 +469,7 @@
         "Maintainer": "Jeroen Ooms <jeroenooms@gmail.com>",
         "Repository": "CRAN",
         "Date/Publication": "2025-07-07 13:40:02 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 02:02:11 UTC; windows",
+        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-21 01:07:15 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemotePkgRef": "commonmark",
@@ -439,12 +504,14 @@
         "Maintainer": "Davis Vaughan <davis@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2026-05-06 14:40:12 UTC",
-        "Built": "R 4.6.1; ; 2026-10-28 02:02:10 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-12-17 02:09:53 UTC; windows",
         "RemoteType": "standard",
-        "RemotePkgRef": "cpp11",
         "RemoteRef": "cpp11",
+        "RemotePkgRef": "cpp11",
         "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "0.5.5"
+        "RemoteReposName": "CRAN",
+        "RemotePkgPlatform": "x86_64-w64-mingw32",
+        "RemoteSha": "0.5.5"
       }
     },
     "crayon": {
@@ -471,7 +538,7 @@
         "Maintainer": "Gábor Csárdi <csardi.gabor@gmail.com>",
         "Repository": "CRAN",
         "Date/Publication": "2024-06-20 13:00:02 UTC",
-        "Built": "R 4.6.1; ; 2026-10-28 02:02:11 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-12-17 02:09:56 UTC; windows",
         "RemoteType": "standard",
         "RemoteRef": "crayon",
         "RemotePkgRef": "crayon",
@@ -505,7 +572,7 @@
         "Maintainer": "Dirk Eddelbuettel <edd@debian.org>",
         "Repository": "CRAN",
         "Date/Publication": "2025-11-19 13:20:08 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 02:02:11 UTC; windows",
+        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-21 01:07:13 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemotePkgRef": "digest",
@@ -537,13 +604,15 @@
         "Maintainer": "Thomas Lin Pedersen <thomas.pedersen@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2024-05-13 09:33:09 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 02:02:13 UTC; windows",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-17 02:09:53 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
-        "RemotePkgRef": "farver",
         "RemoteRef": "farver",
+        "RemotePkgRef": "farver",
         "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "2.1.2"
+        "RemoteReposName": "CRAN",
+        "RemotePkgPlatform": "x86_64-w64-mingw32",
+        "RemoteSha": "2.1.2"
       }
     },
     "fastmap": {
@@ -567,7 +636,7 @@
         "Maintainer": "Winston Chang <winston@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2024-05-15 09:00:07 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 02:02:13 UTC; windows",
+        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-21 01:07:15 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemotePkgRef": "fastmap",
@@ -602,7 +671,7 @@
         "Maintainer": "Richard Iannone <rich@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2024-11-16 17:30:02 UTC",
-        "Built": "R 4.6.1; ; 2026-10-28 03:25:13 UTC; windows",
+        "Built": "R 4.6.1; ; 2026-10-21 02:31:41 UTC; windows",
         "RemoteType": "standard",
         "RemotePkgRef": "fontawesome",
         "RemoteRef": "fontawesome",
@@ -615,36 +684,39 @@
       "Repository": "https://cran.rstudio.com",
       "description": {
         "Package": "forecast",
-        "Version": "9.0.2",
+        "Version": "9.1.0",
         "Title": "Forecasting Functions for Time Series and Linear Models",
         "Description": "Methods and tools for displaying and analysing\n             univariate time series forecasts including exponential smoothing\n             via state space models and automatic ARIMA modelling.",
         "Depends": "R (>= 4.1.0)",
         "Imports": "colorspace, fracdiff, generics (>= 0.1.2), ggplot2 (>= 3.4.0),\ngraphics, lmtest, magrittr, nnet, parallel, Rcpp (>= 0.12.4),\nstats, timeDate, urca, withr, zoo",
-        "Suggests": "forecTheta, knitr, methods, rmarkdown, rticles, scales,\nseasonal, testthat (>= 3.3.0), uroot",
-        "LinkingTo": "Rcpp (>= 0.12.4), RcppArmadillo (>= 0.2.35)",
+        "Suggests": "knitr, methods, rmarkdown, rticles, seasonal, testthat (>=\n3.3.0), uroot, vars",
+        "LinkingTo": "Rcpp (>= 0.12.4), RcppArmadillo (>= 0.6.700.3.0)",
         "LazyData": "yes",
         "ByteCompile": "TRUE",
-        "Authors@R": "c(\n  person(\"Rob\", \"Hyndman\", email = \"Rob.Hyndman@monash.edu\", role = c(\"aut\", \"cre\", \"cph\"), comment = c(ORCID = \"0000-0002-2140-5352\")),\n  person(\"George\", \"Athanasopoulos\", role = \"aut\", comment = c(ORCID = \"0000-0002-5389-2802\")),\n  person(\"Christoph\", \"Bergmeir\", role = \"aut\", comment = c(ORCID = \"0000-0002-3665-9021\")),\n  person(\"Gabriel\", \"Caceres\", role = \"aut\", comment = c(ORCID = \"0000-0002-2947-2023\")),\n  person(\"Leanne\", \"Chhay\", role = \"aut\"),\n  person(\"Kirill\", \"Kuroptev\", role = \"aut\"),\n  person(\"Maximilian\", \"Mücke\", role = \"aut\", comment = c(ORCID = \"0009-0000-9432-9795\")),\n  person(\"Mitchell\", \"O'Hara-Wild\", role = \"aut\", comment = c(ORCID = \"0000-0001-6729-7695\")),\n  person(\"Fotios\", \"Petropoulos\", role = \"aut\", comment = c(ORCID = \"0000-0003-3039-4955\")),\n  person(\"Slava\", \"Razbash\", role = \"aut\"),\n  person(\"Earo\", \"Wang\", role = \"aut\", comment = c(ORCID = \"0000-0001-6448-5260\")),\n  person(\"Farah\", \"Yasmeen\", role = \"aut\", comment = c(ORCID = \"0000-0002-1479-5401\")),\n  person(\"Federico\", \"Garza\", role = \"ctb\"),\n  person(\"Daniele\", \"Girolimetto\", role = \"ctb\"),\n  person(\"Ross\", \"Ihaka\", role = c(\"ctb\", \"cph\")),\n  person(\"R Core Team\", role = c(\"ctb\", \"cph\")),\n  person(\"Daniel\", \"Reid\", role = \"ctb\"),\n  person(\"David\", \"Shaub\", role = \"ctb\"),\n  person(\"Yuan\", \"Tang\", role = \"ctb\", comment = c(ORCID = \"0000-0001-5243-233X\")),\n  person(\"Xiaoqian\", \"Wang\", role = \"ctb\"),\n  person(\"Zhenyu\", \"Zhou\", role = \"ctb\")\n  )",
+        "Authors@R": "c(\n  person(\"Rob\", \"Hyndman\", email = \"Rob.Hyndman@monash.edu\", role = c(\"aut\", \"cre\", \"cph\"), comment = c(ORCID = \"0000-0002-2140-5352\")),\n  person(\"George\", \"Athanasopoulos\", role = \"aut\", comment = c(ORCID = \"0000-0002-5389-2802\")),\n  person(\"Christoph\", \"Bergmeir\", role = \"aut\", comment = c(ORCID = \"0000-0002-3665-9021\")),\n  person(\"Gabriel\", \"Caceres\", role = \"aut\", comment = c(ORCID = \"0000-0002-2947-2023\")),\n  person(\"Leanne\", \"Chhay\", role = \"aut\"),\n  person(\"Kirill\", \"Kuroptev\", role = \"aut\"),\n  person(\"Maximilian\", \"Mücke\", role = \"aut\", comment = c(ORCID = \"0009-0000-9432-9795\")),\n  person(\"Mitchell\", \"O'Hara-Wild\", role = \"aut\", comment = c(ORCID = \"0000-0001-6729-7695\")),\n  person(\"Fotios\", \"Petropoulos\", role = \"aut\", comment = c(ORCID = \"0000-0003-3039-4955\")),\n  person(\"Slava\", \"Razbash\", role = \"aut\"),\n  person(\"Earo\", \"Wang\", role = \"aut\", comment = c(ORCID = \"0000-0001-6448-5260\")),\n  person(\"Farah\", \"Yasmeen\", role = \"aut\", comment = c(ORCID = \"0000-0002-1479-5401\")),\n  person(\"Azul\", \"Garza\", role = \"ctb\"),\n  person(\"Daniele\", \"Girolimetto\", role = \"ctb\"),\n  person(\"Ross\", \"Ihaka\", role = c(\"ctb\", \"cph\")),\n  person(\"R Core Team\", role = c(\"ctb\", \"cph\")),\n  person(\"Daniel\", \"Reid\", role = \"ctb\"),\n  person(\"David\", \"Shaub\", role = \"ctb\"),\n  person(\"Yuan\", \"Tang\", role = \"ctb\", comment = c(ORCID = \"0000-0001-5243-233X\")),\n  person(\"Xiaoqian\", \"Wang\", role = \"ctb\"),\n  person(\"Zhenyu\", \"Zhou\", role = \"ctb\")\n  )",
         "BugReports": "https://github.com/robjhyndman/forecast/issues",
         "License": "GPL-3",
         "URL": "https://pkg.robjhyndman.com/forecast/,\nhttps://github.com/robjhyndman/forecast",
         "VignetteBuilder": "knitr",
-        "RoxygenNote": "7.3.3",
         "Encoding": "UTF-8",
+        "Config/roxygen2/markdown": "TRUE",
+        "Config/roxygen2/version": "8.1.1",
         "Config/testthat/edition": "3",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-03-17 20:42:42 UTC; hyndman",
-        "Author": "Rob Hyndman [aut, cre, cph] (ORCID:\n    <https://orcid.org/0000-0002-2140-5352>),\n  George Athanasopoulos [aut] (ORCID:\n    <https://orcid.org/0000-0002-5389-2802>),\n  Christoph Bergmeir [aut] (ORCID:\n    <https://orcid.org/0000-0002-3665-9021>),\n  Gabriel Caceres [aut] (ORCID: <https://orcid.org/0000-0002-2947-2023>),\n  Leanne Chhay [aut],\n  Kirill Kuroptev [aut],\n  Maximilian Mücke [aut] (ORCID: <https://orcid.org/0009-0000-9432-9795>),\n  Mitchell O'Hara-Wild [aut] (ORCID:\n    <https://orcid.org/0000-0001-6729-7695>),\n  Fotios Petropoulos [aut] (ORCID:\n    <https://orcid.org/0000-0003-3039-4955>),\n  Slava Razbash [aut],\n  Earo Wang [aut] (ORCID: <https://orcid.org/0000-0001-6448-5260>),\n  Farah Yasmeen [aut] (ORCID: <https://orcid.org/0000-0002-1479-5401>),\n  Federico Garza [ctb],\n  Daniele Girolimetto [ctb],\n  Ross Ihaka [ctb, cph],\n  R Core Team [ctb, cph],\n  Daniel Reid [ctb],\n  David Shaub [ctb],\n  Yuan Tang [ctb] (ORCID: <https://orcid.org/0000-0001-5243-233X>),\n  Xiaoqian Wang [ctb],\n  Zhenyu Zhou [ctb]",
+        "Packaged": "2026-12-09 23:17:13 UTC; hyndman",
+        "Author": "Rob Hyndman [aut, cre, cph] (ORCID:\n    <https://orcid.org/0000-0002-2140-5352>),\n  George Athanasopoulos [aut] (ORCID:\n    <https://orcid.org/0000-0002-5389-2802>),\n  Christoph Bergmeir [aut] (ORCID:\n    <https://orcid.org/0000-0002-3665-9021>),\n  Gabriel Caceres [aut] (ORCID: <https://orcid.org/0000-0002-2947-2023>),\n  Leanne Chhay [aut],\n  Kirill Kuroptev [aut],\n  Maximilian Mücke [aut] (ORCID: <https://orcid.org/0009-0000-9432-9795>),\n  Mitchell O'Hara-Wild [aut] (ORCID:\n    <https://orcid.org/0000-0001-6729-7695>),\n  Fotios Petropoulos [aut] (ORCID:\n    <https://orcid.org/0000-0003-3039-4955>),\n  Slava Razbash [aut],\n  Earo Wang [aut] (ORCID: <https://orcid.org/0000-0001-6448-5260>),\n  Farah Yasmeen [aut] (ORCID: <https://orcid.org/0000-0002-1479-5401>),\n  Azul Garza [ctb],\n  Daniele Girolimetto [ctb],\n  Ross Ihaka [ctb, cph],\n  R Core Team [ctb, cph],\n  Daniel Reid [ctb],\n  David Shaub [ctb],\n  Yuan Tang [ctb] (ORCID: <https://orcid.org/0000-0001-5243-233X>),\n  Xiaoqian Wang [ctb],\n  Zhenyu Zhou [ctb]",
         "Maintainer": "Rob Hyndman <Rob.Hyndman@monash.edu>",
         "Repository": "CRAN",
-        "Date/Publication": "2026-03-18 06:13:07 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 04:13:16 UTC; windows",
+        "Date/Publication": "2026-12-10 19:10:02 UTC",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-17 04:28:52 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
-        "RemotePkgRef": "forecast",
         "RemoteRef": "forecast",
+        "RemotePkgRef": "forecast",
         "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "9.0.2"
+        "RemoteReposName": "CRAN",
+        "RemotePkgPlatform": "x86_64-w64-mingw32",
+        "RemoteSha": "9.1.0"
       }
     },
     "fracdiff": {
@@ -670,13 +742,15 @@
         "Maintainer": "Martin Maechler <maechler@stat.math.ethz.ch>",
         "Repository": "CRAN",
         "Date/Publication": "2026-04-28 05:10:14 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 02:02:13 UTC; windows",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-17 02:09:57 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
-        "RemotePkgRef": "fracdiff",
         "RemoteRef": "fracdiff",
+        "RemotePkgRef": "fracdiff",
         "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "1.5-4"
+        "RemoteReposName": "CRAN",
+        "RemotePkgPlatform": "x86_64-w64-mingw32",
+        "RemoteSha": "1.5-4"
       }
     },
     "fs": {
@@ -709,7 +783,7 @@
         "Maintainer": "Jeroen Ooms <jeroenooms@gmail.com>",
         "Repository": "CRAN",
         "Date/Publication": "2026-04-18 15:10:02 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 02:02:13 UTC; windows",
+        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-21 01:07:16 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemotePkgRef": "fs",
@@ -743,12 +817,14 @@
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2025-05-09 23:50:06 UTC",
-        "Built": "R 4.6.1; ; 2026-10-28 02:02:10 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-12-17 02:09:55 UTC; windows",
         "RemoteType": "standard",
-        "RemotePkgRef": "generics",
         "RemoteRef": "generics",
+        "RemotePkgRef": "generics",
         "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "0.1.4"
+        "RemoteReposName": "CRAN",
+        "RemotePkgPlatform": "x86_64-w64-mingw32",
+        "RemoteSha": "0.1.4"
       }
     },
     "ggplot2": {
@@ -757,7 +833,7 @@
       "description": {
         "Package": "ggplot2",
         "Title": "Create Elegant Data Visualisations Using the Grammar of Graphics",
-        "Version": "4.0.3",
+        "Version": "4.0.5",
         "Authors@R": "c(\n    person(\"Hadley\", \"Wickham\", , \"hadley@posit.co\", role = \"aut\",\n           comment = c(ORCID = \"0000-0003-4757-117X\")),\n    person(\"Winston\", \"Chang\", role = \"aut\",\n           comment = c(ORCID = \"0000-0002-1576-2126\")),\n    person(\"Lionel\", \"Henry\", role = \"aut\"),\n    person(\"Thomas Lin\", \"Pedersen\", , \"thomas.pedersen@posit.co\", role = c(\"aut\", \"cre\"),\n           comment = c(ORCID = \"0000-0002-5147-4711\")),\n    person(\"Kohske\", \"Takahashi\", role = \"aut\"),\n    person(\"Claus\", \"Wilke\", role = \"aut\",\n           comment = c(ORCID = \"0000-0002-7470-9261\")),\n    person(\"Kara\", \"Woo\", role = \"aut\",\n           comment = c(ORCID = \"0000-0002-5125-4188\")),\n    person(\"Hiroaki\", \"Yutani\", role = \"aut\",\n           comment = c(ORCID = \"0000-0002-3385-7233\")),\n    person(\"Dewey\", \"Dunnington\", role = \"aut\",\n           comment = c(ORCID = \"0000-0002-9415-4582\")),\n    person(\"Teun\", \"van den Brand\", role = \"aut\",\n           comment = c(ORCID = \"0000-0002-9335-7468\")),\n    person(\"Posit, PBC\", role = c(\"cph\", \"fnd\"),\n           comment = c(ROR = \"03wc8by49\"))\n  )",
         "Description": "A system for 'declaratively' creating graphics, based on \"The\n    Grammar of Graphics\". You provide the data, tell 'ggplot2' how to map\n    variables to aesthetics, what graphical primitives to use, and it\n    takes care of the details.",
         "License": "MIT + file LICENSE",
@@ -776,17 +852,19 @@
         "RoxygenNote": "7.3.3",
         "Collate": "'ggproto.R' 'ggplot-global.R' 'aaa-.R'\n'aes-colour-fill-alpha.R' 'aes-evaluation.R'\n'aes-group-order.R' 'aes-linetype-size-shape.R'\n'aes-position.R' 'all-classes.R' 'compat-plyr.R' 'utilities.R'\n'aes.R' 'annotation-borders.R' 'utilities-checks.R'\n'legend-draw.R' 'geom-.R' 'annotation-custom.R'\n'annotation-logticks.R' 'scale-type.R' 'layer.R'\n'make-constructor.R' 'geom-polygon.R' 'geom-map.R'\n'annotation-map.R' 'geom-raster.R' 'annotation-raster.R'\n'annotation.R' 'autolayer.R' 'autoplot.R' 'axis-secondary.R'\n'backports.R' 'bench.R' 'bin.R' 'coord-.R' 'coord-cartesian-.R'\n'coord-fixed.R' 'coord-flip.R' 'coord-map.R' 'coord-munch.R'\n'coord-polar.R' 'coord-quickmap.R' 'coord-radial.R'\n'coord-sf.R' 'coord-transform.R' 'data.R' 'docs_layer.R'\n'facet-.R' 'facet-grid-.R' 'facet-null.R' 'facet-wrap.R'\n'fortify-map.R' 'fortify-models.R' 'fortify-spatial.R'\n'fortify.R' 'stat-.R' 'geom-abline.R' 'geom-rect.R'\n'geom-bar.R' 'geom-tile.R' 'geom-bin2d.R' 'geom-blank.R'\n'geom-boxplot.R' 'geom-col.R' 'geom-path.R' 'geom-contour.R'\n'geom-point.R' 'geom-count.R' 'geom-crossbar.R'\n'geom-segment.R' 'geom-curve.R' 'geom-defaults.R'\n'geom-ribbon.R' 'geom-density.R' 'geom-density2d.R'\n'geom-dotplot.R' 'geom-errorbar.R' 'geom-freqpoly.R'\n'geom-function.R' 'geom-hex.R' 'geom-histogram.R'\n'geom-hline.R' 'geom-jitter.R' 'geom-label.R'\n'geom-linerange.R' 'geom-pointrange.R' 'geom-quantile.R'\n'geom-rug.R' 'geom-sf.R' 'geom-smooth.R' 'geom-spoke.R'\n'geom-text.R' 'geom-violin.R' 'geom-vline.R'\n'ggplot2-package.R' 'grob-absolute.R' 'grob-dotstack.R'\n'grob-null.R' 'grouping.R' 'properties.R' 'margins.R'\n'theme-elements.R' 'guide-.R' 'guide-axis.R'\n'guide-axis-logticks.R' 'guide-axis-stack.R'\n'guide-axis-theta.R' 'guide-legend.R' 'guide-bins.R'\n'guide-colorbar.R' 'guide-colorsteps.R' 'guide-custom.R'\n'guide-none.R' 'guide-old.R' 'guides-.R' 'guides-grid.R'\n'hexbin.R' 'import-standalone-obj-type.R'\n'import-standalone-types-check.R' 'labeller.R' 'labels.R'\n'layer-sf.R' 'layout.R' 'limits.R' 'performance.R'\n'plot-build.R' 'plot-construction.R' 'plot-last.R' 'plot.R'\n'position-.R' 'position-collide.R' 'position-dodge.R'\n'position-dodge2.R' 'position-identity.R' 'position-jitter.R'\n'position-jitterdodge.R' 'position-nudge.R' 'position-stack.R'\n'quick-plot.R' 'reshape-add-margins.R' 'save.R' 'scale-.R'\n'scale-alpha.R' 'scale-binned.R' 'scale-brewer.R'\n'scale-colour.R' 'scale-continuous.R' 'scale-date.R'\n'scale-discrete-.R' 'scale-expansion.R' 'scale-gradient.R'\n'scale-grey.R' 'scale-hue.R' 'scale-identity.R'\n'scale-linetype.R' 'scale-linewidth.R' 'scale-manual.R'\n'scale-shape.R' 'scale-size.R' 'scale-steps.R' 'scale-view.R'\n'scale-viridis.R' 'scales-.R' 'stat-align.R' 'stat-bin.R'\n'stat-summary-2d.R' 'stat-bin2d.R' 'stat-bindot.R'\n'stat-binhex.R' 'stat-boxplot.R' 'stat-connect.R'\n'stat-contour.R' 'stat-count.R' 'stat-density-2d.R'\n'stat-density.R' 'stat-ecdf.R' 'stat-ellipse.R'\n'stat-function.R' 'stat-identity.R' 'stat-manual.R'\n'stat-qq-line.R' 'stat-qq.R' 'stat-quantilemethods.R'\n'stat-sf-coordinates.R' 'stat-sf.R' 'stat-smooth-methods.R'\n'stat-smooth.R' 'stat-sum.R' 'stat-summary-bin.R'\n'stat-summary-hex.R' 'stat-summary.R' 'stat-unique.R'\n'stat-ydensity.R' 'summarise-plot.R' 'summary.R' 'theme.R'\n'theme-defaults.R' 'theme-current.R' 'theme-sub.R'\n'utilities-break.R' 'utilities-grid.R' 'utilities-help.R'\n'utilities-patterns.R' 'utilities-resolution.R'\n'utilities-tidy-eval.R' 'zxx.R' 'zzz.R'",
         "NeedsCompilation": "no",
-        "Packaged": "2026-04-21 12:47:29 UTC; thomas",
+        "Packaged": "2026-12-02 08:50:17 UTC; thomas",
         "Author": "Hadley Wickham [aut] (ORCID: <https://orcid.org/0000-0003-4757-117X>),\n  Winston Chang [aut] (ORCID: <https://orcid.org/0000-0002-1576-2126>),\n  Lionel Henry [aut],\n  Thomas Lin Pedersen [aut, cre] (ORCID:\n    <https://orcid.org/0000-0002-5147-4711>),\n  Kohske Takahashi [aut],\n  Claus Wilke [aut] (ORCID: <https://orcid.org/0000-0002-7470-9261>),\n  Kara Woo [aut] (ORCID: <https://orcid.org/0000-0002-5125-4188>),\n  Hiroaki Yutani [aut] (ORCID: <https://orcid.org/0000-0002-3385-7233>),\n  Dewey Dunnington [aut] (ORCID: <https://orcid.org/0000-0002-9415-4582>),\n  Teun van den Brand [aut] (ORCID:\n    <https://orcid.org/0000-0002-9335-7468>),\n  Posit, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
         "Maintainer": "Thomas Lin Pedersen <thomas.pedersen@posit.co>",
         "Repository": "CRAN",
-        "Date/Publication": "2026-04-22 09:10:03 UTC",
-        "Built": "R 4.6.1; ; 2026-10-28 03:46:57 UTC; windows",
+        "Date/Publication": "2026-12-03 13:50:12 UTC",
+        "Built": "R 4.6.2; ; 2026-12-17 04:01:37 UTC; windows",
         "RemoteType": "standard",
-        "RemotePkgRef": "ggplot2",
         "RemoteRef": "ggplot2",
+        "RemotePkgRef": "ggplot2",
         "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "4.0.3"
+        "RemoteReposName": "CRAN",
+        "RemotePkgPlatform": "x86_64-w64-mingw32",
+        "RemoteSha": "4.0.5"
       }
     },
     "glue": {
@@ -817,7 +895,7 @@
         "Maintainer": "Jennifer Bryan <jenny@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2026-04-17 05:11:01 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 02:02:10 UTC; windows",
+        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-21 01:07:11 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemotePkgRef": "glue",
@@ -853,12 +931,14 @@
         "Maintainer": "Thomas Lin Pedersen <thomas.pedersen@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2024-10-25 13:20:02 UTC",
-        "Built": "R 4.6.1; ; 2026-10-28 03:25:07 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-12-17 03:38:10 UTC; windows",
         "RemoteType": "standard",
-        "RemotePkgRef": "gtable",
         "RemoteRef": "gtable",
+        "RemotePkgRef": "gtable",
         "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "0.3.6"
+        "RemoteReposName": "CRAN",
+        "RemotePkgPlatform": "x86_64-w64-mingw32",
+        "RemoteSha": "0.3.6"
       }
     },
     "hms": {
@@ -886,7 +966,7 @@
         "Maintainer": "Kirill Müller <kirill@cynkra.com>",
         "Repository": "CRAN",
         "Date/Publication": "2025-10-17 05:10:11 UTC",
-        "Built": "R 4.6.1; ; 2026-10-28 03:46:55 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-12-17 04:01:39 UTC; windows",
         "RemoteType": "standard",
         "RemoteRef": "hms",
         "RemotePkgRef": "hms",
@@ -924,7 +1004,7 @@
         "Maintainer": "Carson Sievert <carson@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2025-12-04 11:50:09 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 03:02:09 UTC; windows",
+        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-21 02:09:56 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemotePkgRef": "htmltools",
@@ -963,7 +1043,7 @@
         "Maintainer": "Winston Chang <winston@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2026-03-18 06:12:59 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 03:46:56 UTC; windows",
+        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-21 02:52:39 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemotePkgRef": "httpuv",
@@ -1000,13 +1080,15 @@
         "Maintainer": "Thomas Lin Pedersen <thomas.pedersen@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2025-12-07 06:10:07 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 03:02:09 UTC; windows",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-17 03:17:00 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
-        "RemotePkgRef": "isoband",
         "RemoteRef": "isoband",
+        "RemotePkgRef": "isoband",
         "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "0.3.0"
+        "RemoteReposName": "CRAN",
+        "RemotePkgPlatform": "x86_64-w64-mingw32",
+        "RemoteSha": "0.3.0"
       }
     },
     "jquerylib": {
@@ -1030,7 +1112,7 @@
         "Maintainer": "Carson Sievert <carson@rstudio.com>",
         "Repository": "CRAN",
         "Date/Publication": "2021-04-26 17:10:02 UTC",
-        "Built": "R 4.6.1; ; 2026-10-28 03:25:11 UTC; windows",
+        "Built": "R 4.6.1; ; 2026-10-21 02:31:42 UTC; windows",
         "RemoteType": "standard",
         "RemotePkgRef": "jquerylib",
         "RemoteRef": "jquerylib",
@@ -1061,7 +1143,7 @@
         "Author": "Jeroen Ooms [aut, cre] (<https://orcid.org/0000-0002-4035-0289>),\n  Duncan Temple Lang [ctb],\n  Lloyd Hilaiel [cph] (author of bundled libyajl)",
         "Repository": "CRAN",
         "Date/Publication": "2025-03-27 06:40:02 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 02:02:13 UTC; windows",
+        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-21 01:07:16 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemotePkgRef": "jsonlite",
@@ -1091,10 +1173,12 @@
         "Date/Publication": "2023-08-29 22:20:02 UTC",
         "Built": "R 4.6.1; ; 2026-08-19 11:46:07 UTC; windows",
         "RemoteType": "standard",
-        "RemotePkgRef": "labeling",
         "RemoteRef": "labeling",
+        "RemotePkgRef": "labeling",
         "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "0.4.3"
+        "RemoteReposName": "CRAN",
+        "RemotePkgPlatform": "x86_64-w64-mingw32",
+        "RemoteSha": "0.4.3"
       }
     },
     "later": {
@@ -1127,7 +1211,7 @@
         "Maintainer": "Charlie Gao <charlie.gao@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2026-03-05 07:50:02 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 03:02:08 UTC; windows",
+        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-21 02:09:54 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemotePkgRef": "later",
@@ -1192,7 +1276,7 @@
         "Maintainer": "Lionel Henry <lionel@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2026-01-08 08:00:02 UTC",
-        "Built": "R 4.6.1; ; 2026-10-28 03:02:09 UTC; windows",
+        "Built": "R 4.6.1; ; 2026-10-21 02:09:53 UTC; windows",
         "RemoteType": "standard",
         "RemotePkgRef": "lifecycle",
         "RemoteRef": "lifecycle",
@@ -1221,13 +1305,15 @@
         "Maintainer": "Achim Zeileis <Achim.Zeileis@R-project.org>",
         "Repository": "CRAN",
         "Date/Publication": "2022-03-21 23:00:02 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 03:25:08 UTC; windows",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-17 03:38:22 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
-        "RemotePkgRef": "lmtest",
         "RemoteRef": "lmtest",
+        "RemotePkgRef": "lmtest",
         "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "0.9-40"
+        "RemoteReposName": "CRAN",
+        "RemotePkgPlatform": "x86_64-w64-mingw32",
+        "RemoteSha": "0.9-40"
       }
     },
     "lpSolve": {
@@ -1252,10 +1338,12 @@
         "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-08-19 11:46:54 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
-        "RemotePkgRef": "lpSolve",
         "RemoteRef": "lpSolve",
+        "RemotePkgRef": "lpSolve",
         "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "5.6.23"
+        "RemoteReposName": "CRAN",
+        "RemotePkgPlatform": "x86_64-w64-mingw32",
+        "RemoteSha": "5.6.23"
       }
     },
     "magrittr": {
@@ -1284,7 +1372,7 @@
         "Maintainer": "Lionel Henry <lionel@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2026-04-04 08:00:02 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 02:02:10 UTC; windows",
+        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-21 01:07:11 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemotePkgRef": "magrittr",
@@ -1315,7 +1403,7 @@
         "Maintainer": "Winston Chang <winston@rstudio.com>",
         "Repository": "CRAN",
         "Date/Publication": "2021-11-26 16:11:10 UTC",
-        "Built": "R 4.6.1; ; 2026-10-28 03:25:12 UTC; windows",
+        "Built": "R 4.6.1; ; 2026-10-21 02:31:42 UTC; windows",
         "RemoteType": "standard",
         "RemotePkgRef": "memoise",
         "RemoteRef": "memoise",
@@ -1436,7 +1524,7 @@
         "Maintainer": "Gábor Csárdi <csardi.gabor@gmail.com>",
         "Repository": "CRAN",
         "Date/Publication": "2025-08-29 13:30:07 UTC",
-        "Built": "R 4.6.1; ; 2026-10-28 02:02:13 UTC; windows",
+        "Built": "R 4.6.1; ; 2026-10-21 01:07:16 UTC; windows",
         "RemoteType": "standard",
         "RemotePkgRef": "otel",
         "RemoteRef": "otel",
@@ -1474,7 +1562,7 @@
         "Maintainer": "Kirill Müller <kirill@cynkra.com>",
         "Repository": "CRAN",
         "Date/Publication": "2025-09-17 11:20:02 UTC",
-        "Built": "R 4.6.1; ; 2026-10-28 03:46:53 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-12-17 04:01:38 UTC; windows",
         "RemoteType": "standard",
         "RemoteRef": "pillar",
         "RemotePkgRef": "pillar",
@@ -1505,7 +1593,7 @@
         "Packaged": "2019-09-22 08:42:40 UTC; gaborcsardi",
         "Repository": "CRAN",
         "Date/Publication": "2019-09-22 09:20:02 UTC",
-        "Built": "R 4.6.1; ; 2026-10-28 02:02:10 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-12-17 02:09:55 UTC; windows",
         "RemoteType": "standard",
         "RemoteRef": "pkgconfig",
         "RemotePkgRef": "pkgconfig",
@@ -1537,7 +1625,7 @@
         "Maintainer": "Gabor Csardi <csardi.gabor@gmail.com>",
         "Repository": "CRAN",
         "Date/Publication": "2023-09-24 21:10:02 UTC",
-        "Built": "R 4.6.1; ; 2026-10-28 02:02:13 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-12-17 02:09:54 UTC; windows",
         "RemoteType": "standard",
         "RemoteRef": "prettyunits",
         "RemotePkgRef": "prettyunits",
@@ -1572,7 +1660,7 @@
         "Maintainer": "Gábor Csárdi <csardi.gabor@gmail.com>",
         "Repository": "CRAN",
         "Date/Publication": "2023-12-06 10:30:02 UTC",
-        "Built": "R 4.6.1; ; 2026-10-28 04:13:16 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-12-17 04:28:50 UTC; windows",
         "RemoteType": "standard",
         "RemoteRef": "progress",
         "RemotePkgRef": "progress",
@@ -1611,7 +1699,7 @@
         "Maintainer": "Barret Schloerke <barret@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2025-11-01 06:30:02 UTC",
-        "Built": "R 4.6.1; ; 2026-10-28 03:25:14 UTC; windows",
+        "Built": "R 4.6.1; ; 2026-10-21 02:31:42 UTC; windows",
         "RemoteType": "standard",
         "RemotePkgRef": "promises",
         "RemoteRef": "promises",
@@ -1646,7 +1734,7 @@
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2026-01-17 08:40:02 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 02:02:12 UTC; windows",
+        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-21 01:07:15 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemotePkgRef": "rappdirs",
@@ -1684,7 +1772,7 @@
         "Maintainer": "Jennifer Bryan <jenny@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2026-10-17 07:20:02 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 04:32:51 UTC; windows",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-17 05:14:37 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemoteRef": "readxl",
@@ -1715,7 +1803,7 @@
         "Packaged": "2023-08-30 12:10:51 UTC; gaborcsardi",
         "Repository": "CRAN",
         "Date/Publication": "2023-08-30 16:50:02 UTC",
-        "Built": "R 4.6.1; ; 2026-10-28 02:03:25 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-12-17 02:09:56 UTC; windows",
         "RemoteType": "standard",
         "RemoteRef": "rematch",
         "RemotePkgRef": "rematch",
@@ -1755,7 +1843,7 @@
         "Maintainer": "Lionel Henry <lionel@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2026-07-05 08:40:02 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 02:02:14 UTC; windows",
+        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-21 01:07:13 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemotePkgRef": "rlang",
@@ -1790,7 +1878,7 @@
         "Maintainer": "Carson Sievert <carson@rstudio.com>",
         "Repository": "CRAN",
         "Date/Publication": "2025-04-11 19:50:02 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 03:25:14 UTC; windows",
+        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-21 02:31:42 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemotePkgRef": "sass",
@@ -1826,12 +1914,14 @@
         "Maintainer": "Thomas Lin Pedersen <thomas.pedersen@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2025-04-24 11:00:02 UTC",
-        "Built": "R 4.6.1; ; 2026-10-28 03:25:08 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-12-17 03:38:11 UTC; windows",
         "RemoteType": "standard",
-        "RemotePkgRef": "scales",
         "RemoteRef": "scales",
+        "RemotePkgRef": "scales",
         "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "1.4.0"
+        "RemoteReposName": "CRAN",
+        "RemotePkgPlatform": "x86_64-w64-mingw32",
+        "RemoteSha": "1.4.0"
       }
     },
     "shiny": {
@@ -1861,7 +1951,7 @@
         "Maintainer": "Carson Sievert <carson@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2026-06-21 14:10:08 UTC",
-        "Built": "R 4.6.1; ; 2026-11-05 18:31:16 UTC; windows",
+        "Built": "R 4.6.1; ; 2026-10-26 14:09:42 UTC; windows",
         "RemoteType": "standard",
         "RemotePkgRef": "shiny",
         "RemoteRef": "shiny",
@@ -1891,7 +1981,7 @@
         "Author": "Kevin Ushey [aut, cre]",
         "Repository": "CRAN",
         "Date/Publication": "2026-03-28 06:10:35 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 02:02:13 UTC; windows",
+        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-21 01:07:16 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemotePkgRef": "sourcetools",
@@ -1932,7 +2022,7 @@
         "Maintainer": "Kirill Müller <kirill@cynkra.com>",
         "Repository": "CRAN",
         "Date/Publication": "2026-01-11 10:10:02 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-26 06:47:02 UTC; windows",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-10 04:48:37 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemoteRef": "tibble",
@@ -1967,10 +2057,12 @@
         "Date/Publication": "2026-01-28 14:30:02 UTC",
         "Built": "R 4.6.1; ; 2026-09-29 12:14:51 UTC; windows",
         "RemoteType": "standard",
-        "RemotePkgRef": "timeDate",
         "RemoteRef": "timeDate",
+        "RemotePkgRef": "timeDate",
         "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "4052.112"
+        "RemoteReposName": "CRAN",
+        "RemotePkgPlatform": "x86_64-w64-mingw32",
+        "RemoteSha": "4052.112"
       }
     },
     "urca": {
@@ -1993,13 +2085,15 @@
         "Maintainer": "Bernhard Pfaff <bernhard@pfaffikus.de>",
         "Repository": "CRAN",
         "Date/Publication": "2024-05-27 12:20:03 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 03:25:09 UTC; windows",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-17 03:38:22 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
-        "RemotePkgRef": "urca",
         "RemoteRef": "urca",
+        "RemotePkgRef": "urca",
         "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "1.3-4"
+        "RemoteReposName": "CRAN",
+        "RemotePkgPlatform": "x86_64-w64-mingw32",
+        "RemoteSha": "1.3-4"
       }
     },
     "utf8": {
@@ -2026,7 +2120,7 @@
         "Maintainer": "Kirill Müller <kirill@cynkra.com>",
         "Repository": "CRAN",
         "Date/Publication": "2025-06-08 19:00:02 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 02:02:13 UTC; windows",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-17 02:09:56 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemoteRef": "utf8",
@@ -2043,37 +2137,37 @@
       "description": {
         "Package": "vctrs",
         "Title": "Vector Helpers",
-        "Version": "0.7.3",
+        "Version": "0.7.4",
         "Authors@R": "c(\n    person(\"Hadley\", \"Wickham\", , \"hadley@posit.co\", role = \"aut\"),\n    person(\"Lionel\", \"Henry\", , \"lionel@posit.co\", role = \"aut\"),\n    person(\"Davis\", \"Vaughan\", , \"davis@posit.co\", role = c(\"aut\", \"cre\")),\n    person(\"data.table team\", role = \"cph\",\n           comment = \"Radix sort based on data.table's forder() and their contribution to R's order()\"),\n    person(\"Posit Software, PBC\", role = c(\"cph\", \"fnd\"))\n  )",
         "Description": "Defines new notions of prototype and size that are used to\n    provide tools for consistent and well-founded type-coercion and\n    size-recycling, and are in turn connected to ideas of type- and\n    size-stability useful for analysing function interfaces.",
         "License": "MIT + file LICENSE",
         "URL": "https://vctrs.r-lib.org/, https://github.com/r-lib/vctrs",
         "BugReports": "https://github.com/r-lib/vctrs/issues",
         "Depends": "R (>= 4.0.0)",
-        "Imports": "cli (>= 3.4.0), glue, lifecycle (>= 1.0.3), rlang (>= 1.1.7)",
+        "Imports": "cli (>= 3.4.0), glue, lifecycle (>= 1.0.3), rlang (>= 1.3.0)",
         "Suggests": "bit64, covr, crayon, dplyr (>= 0.8.5), generics, knitr,\npillar (>= 1.4.4), pkgdown (>= 2.0.1), rmarkdown, testthat (>=\n3.0.0), tibble (>= 3.1.3), waldo (>= 0.2.0), withr, xml2,\nzeallot",
         "VignetteBuilder": "knitr",
         "Config/build/compilation-database": "true",
         "Config/Needs/website": "tidyverse/tidytemplate",
+        "Config/roxygen2/version": "8.1.1",
         "Config/testthat/edition": "3",
         "Config/testthat/parallel": "true",
         "Encoding": "UTF-8",
         "KeepSource": "true",
         "Language": "en-GB",
-        "RoxygenNote": "7.3.3",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-04-10 14:27:17 UTC; davis",
+        "Packaged": "2026-12-10 01:26:26 UTC; davis",
         "Author": "Hadley Wickham [aut],\n  Lionel Henry [aut],\n  Davis Vaughan [aut, cre],\n  data.table team [cph] (Radix sort based on data.table's forder() and\n    their contribution to R's order()),\n  Posit Software, PBC [cph, fnd]",
         "Maintainer": "Davis Vaughan <davis@posit.co>",
         "Repository": "CRAN",
-        "Date/Publication": "2026-04-11 06:20:03 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 03:25:08 UTC; windows",
+        "Date/Publication": "2026-12-10 22:00:02 UTC",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-17 03:38:11 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
         "RemotePkgRef": "vctrs",
         "RemoteRef": "vctrs",
         "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "0.7.3"
+        "RemoteSha.Version": "0.7.4"
       }
     },
     "viridisLite": {
@@ -2100,12 +2194,14 @@
         "Author": "Simon Garnier [aut, cre],\n  Noam Ross [ctb, cph],\n  Bob Rudis [ctb, cph],\n  Marco Sciaini [ctb, cph],\n  Antônio Pedro Camargo [ctb, cph],\n  Cédric Scherer [ctb, cph]",
         "Repository": "CRAN",
         "Date/Publication": "2026-02-04 06:40:10 UTC",
-        "Built": "R 4.6.1; ; 2026-10-28 02:02:13 UTC; windows",
+        "Built": "R 4.6.2; ; 2026-12-17 02:09:54 UTC; windows",
         "RemoteType": "standard",
-        "RemotePkgRef": "viridisLite",
         "RemoteRef": "viridisLite",
+        "RemotePkgRef": "viridisLite",
         "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "0.4.3"
+        "RemoteReposName": "CRAN",
+        "RemotePkgPlatform": "x86_64-w64-mingw32",
+        "RemoteSha": "0.4.3"
       }
     },
     "withr": {
@@ -2135,7 +2231,7 @@
         "Maintainer": "Lionel Henry <lionel@posit.co>",
         "Repository": "CRAN",
         "Date/Publication": "2026-06-19 05:30:02 UTC",
-        "Built": "R 4.6.1; ; 2026-10-28 02:02:13 UTC; windows",
+        "Built": "R 4.6.1; ; 2026-10-21 01:07:11 UTC; windows",
         "RemoteType": "standard",
         "RemotePkgRef": "withr",
         "RemoteRef": "withr",
@@ -2165,7 +2261,7 @@
         "Packaged": "2026-02-20 02:51:53 UTC; dsco0",
         "Author": "David B. Dahl [aut],\n  David Scott [aut, cre],\n  Charles Roosen [aut],\n  Arni Magnusson [aut],\n  Jonathan Swinton [aut],\n  Ajay Shah [ctb],\n  Arne Henningsen [ctb],\n  Benno Puetz [ctb],\n  Bernhard Pfaff [ctb],\n  Claudio Agostinelli [ctb],\n  Claudius Loehnert [ctb],\n  David Mitchell [ctb],\n  David Whiting [ctb],\n  Fernando da Rosa [ctb],\n  Guido Gay [ctb],\n  Guido Schulz [ctb],\n  Ian Fellows [ctb],\n  Jeff Laake [ctb],\n  John Walker [ctb],\n  Jun Yan [ctb],\n  Liviu Andronic [ctb],\n  Markus Loecher [ctb],\n  Martin Gubri [ctb],\n  Matthieu Stigler [ctb],\n  Robert Castelo [ctb],\n  Seth Falcon [ctb],\n  Stefan Edwards [ctb],\n  Sven Garbade [ctb],\n  Uwe Ligges [ctb]",
         "Date/Publication": "2026-02-22 11:20:02 UTC",
-        "Built": "R 4.6.1; ; 2026-10-28 02:02:13 UTC; windows",
+        "Built": "R 4.6.1; ; 2026-10-21 01:07:15 UTC; windows",
         "RemoteType": "standard",
         "RemotePkgRef": "xtable",
         "RemoteRef": "xtable",
@@ -2196,46 +2292,21 @@
         "Maintainer": "Achim Zeileis <Achim.Zeileis@R-project.org>",
         "Repository": "CRAN",
         "Date/Publication": "2026-09-25 09:10:02 UTC",
-        "Built": "R 4.6.1; x86_64-w64-mingw32; 2026-10-28 03:02:07 UTC; windows",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-17 03:17:03 UTC; windows",
         "Archs": "x64",
         "RemoteType": "standard",
-        "RemotePkgRef": "zoo",
         "RemoteRef": "zoo",
+        "RemotePkgRef": "zoo",
         "RemoteRepos": "https://cran.rstudio.com",
-        "RemoteSha.Version": "1.9-1"
+        "RemoteReposName": "CRAN",
+        "RemotePkgPlatform": "x86_64-w64-mingw32",
+        "RemoteSha": "1.9-1"
       }
     }
   },
   "files": {
-    ".RData": {
-      "checksum": "32a48712e6b7501adf6de89a93c44735"
-    },
     "app.R": {
-      "checksum": "b5b769f117d8ec25a6226baf31acb625"
-    },
-    "Production_Planning_Group7-main/Production_Planning_Group7-main/app.R": {
-      "checksum": "3507393a3fe31f2bc72c848c979e12b8"
-    },
-    "Production_Planning_Group7-main/Production_Planning_Group7-main/R/data_center.R": {
-      "checksum": "9c5116c8c3a1540bb93ccbf096f3bcc1"
-    },
-    "Production_Planning_Group7-main/Production_Planning_Group7-main/R/moving_average.R": {
-      "checksum": "c90f28386970192aef983e4e6ec1741e"
-    },
-    "Production_Planning_Group7-main/Production_Planning_Group7-main/R/ogrenme.R": {
-      "checksum": "492ac2fae974684d4c3179e9c086175b"
-    },
-    "Production_Planning_Group7-main/Production_Planning_Group7-main/R/stationary_series.R": {
-      "checksum": "f6c4ab2df51344aa9314b784d9bd2fc5"
-    },
-    "Production_Planning_Group7-main/Production_Planning_Group7-main/R/time_series.R": {
-      "checksum": "eebb090d31e3bc90b48371638e0923c7"
-    },
-    "Production_Planning_Group7-main/Production_Planning_Group7-main/R/trend.R": {
-      "checksum": "1496913455b879ad537882702f7c0d86"
-    },
-    "Production_Planning_Group7-main/Production_Planning_Group7-main/README.md": {
-      "checksum": "b080e1275a9fc5c9523dcc678507e8ef"
+      "checksum": "0af56dc29195228f0f08a879b97cfbc8"
     },
     "R/aggregate_data.R": {
       "checksum": "1ec3ec949a918da15c773976ba6db389"
@@ -2255,6 +2326,24 @@
     "R/data_center.R": {
       "checksum": "9c5116c8c3a1540bb93ccbf096f3bcc1"
     },
+    "R/facility_assignment.R": {
+      "checksum": "03946f662a002c3263772d27e1c25ef7"
+    },
+    "R/facility_craft.R": {
+      "checksum": "d990e8eb166e86dac080cb1c4583c45c"
+    },
+    "R/facility_fromto.R": {
+      "checksum": "cd5567bf12fd32ede66179900f396de8"
+    },
+    "R/location_load_gravity.R": {
+      "checksum": "5061eb02a66fe02a193266545705bc6e"
+    },
+    "R/location_rating_breakeven.R": {
+      "checksum": "58ea694861e395e9d512cf1de9c24ca3"
+    },
+    "R/location_single_facility.R": {
+      "checksum": "e978de94573020c3b91f07ad0715888a"
+    },
     "R/moving_average.R": {
       "checksum": "c90f28386970192aef983e4e6ec1741e"
     },
@@ -2269,9 +2358,6 @@
     },
     "R/trend.R": {
       "checksum": "1496913455b879ad537882702f7c0d86"
-    },
-    "README.md": {
-      "checksum": "b080e1275a9fc5c9523dcc678507e8ef"
     }
   },
   "users": null
