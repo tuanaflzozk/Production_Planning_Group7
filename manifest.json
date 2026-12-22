@@ -2306,22 +2306,22 @@
   },
   "files": {
     "app.R": {
-      "checksum": "0af56dc29195228f0f08a879b97cfbc8"
+      "checksum": "1c2c4a004445c9c189e74489aca902bd"
     },
     "R/aggregate_data.R": {
-      "checksum": "1ec3ec949a918da15c773976ba6db389"
+      "checksum": "a77d94582be5a68bf451c29c5b980070"
     },
     "R/aggregate_disaggregation.R": {
-      "checksum": "63fa1dfa8d820a4f11e0d97d29f4c513"
+      "checksum": "68582df8a37940d94e78dcc5e67c4d5c"
     },
     "R/aggregate_heuristic.R": {
-      "checksum": "efe0d8dc138891d881b464b416cc2e95"
+      "checksum": "152fc416c420139b711e61cf0226e5d1"
     },
     "R/aggregate_lp.R": {
-      "checksum": "baaa3ddd5bc247ea1bc268790265e0b8"
+      "checksum": "261e8bcbc73a2bc1549ae05d3d7e24eb"
     },
     "R/aggregate_transport.R": {
-      "checksum": "832b0e471e8356e1ecf56b8c949263e1"
+      "checksum": "5e58171f601075793b685b9d94662cbd"
     },
     "R/data_center.R": {
       "checksum": "9c5116c8c3a1540bb93ccbf096f3bcc1"
@@ -2334,6 +2334,24 @@
     },
     "R/facility_fromto.R": {
       "checksum": "cd5567bf12fd32ede66179900f396de8"
+    },
+    "R/inventory_abc.R": {
+      "checksum": "3edd1d5ebd3b588a250d62160bf65402"
+    },
+    "R/inventory_common.R": {
+      "checksum": "0a4bfe73063767734469951c1a4c172a"
+    },
+    "R/inventory_discount.R": {
+      "checksum": "7bb71731021b15b9ac69868a97a18c35"
+    },
+    "R/inventory_eoq.R": {
+      "checksum": "a23e469b5b46819eb47eb40bc0090458"
+    },
+    "R/inventory_epq.R": {
+      "checksum": "79c1ccfe899dd528d39839367d644194"
+    },
+    "R/inventory_newsvendor.R": {
+      "checksum": "b7a94ddfc976793113e4c9387a611c45"
     },
     "R/location_load_gravity.R": {
       "checksum": "5061eb02a66fe02a193266545705bc6e"
