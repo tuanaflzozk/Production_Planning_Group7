@@ -199,9 +199,9 @@ aggregate_disaggregation_ui <- function(id) {
         "Disaggregate period production into product families by minimizing setup cost, following textbook Section 3.9.")),
     shiny::div(class = "content-panel",
       shiny::h4("1. Product Families and Setup Data"),
-      shiny::p("One family per line: Family Name, Setup Cost (K), Annual Usage Rate (lambda). ",
-               "Optionally add Minimum Quantity (a) and Maximum Quantity (b) for each period."),
-      shiny::textAreaInput(ns("family_spec"), "Family, Setup Cost, Annual Usage [optional: Min, Max]",
+      shiny::p("One family per line: Family Name, Setup Cost (currency units/setup), Annual Usage Rate (units/year). ",
+               "Optionally add Minimum Quantity (units/period) (a) and Maximum Quantity (units/period) (b) for each period."),
+      shiny::textAreaInput(ns("family_spec"), "Family, Setup Cost (currency units/setup), Annual Usage (units/year) [optional: Min, Max (units/period)]",
         value = paste("Family A, 9, 1", "Family B, 4, 1", "Family C, 1, 1", sep = "\n"),
         rows = 5, width = "100%"),
       shiny::p("Example with limits: Family A, 9, 1, 10, 1000. ",
@@ -209,7 +209,7 @@ aggregate_disaggregation_ui <- function(id) {
       shiny::p("Model: minimize sum(K_j * lambda_j / Y_j), subject to sum(Y_j) = X* ",
                "and a_j <= Y_j <= b_j. Without binding limits, Y_j is proportional to sqrt(K_j * lambda_j)."),
       shiny::h4("2. Choose an Aggregate Plan"),
-      shiny::p("The plan uses the data applied in Aggregate Planning Data Center."),
+      shiny::p("The plan uses the data applied in Aggregate Planning Data Center. Family production and quantity bounds are units per planning period; annual usage is units/year; setup cost is currency units/setup."),
       shiny::selectInput(ns("plan_method"), "Aggregate Planning Method",
         choices = c("Constant-Workforce (Level)" = "level",
                     "Zero-Inventory (Chase)" = "chase",
@@ -259,6 +259,7 @@ aggregate_disaggregation_ui <- function(id) {
     ),
     shiny::div(class = "content-panel",
       shiny::h4("Textbook Model Notes"),
+      shiny::p("Units: family production and min/max quantities are units per period; annual usage is units/year; setup cost is currency units/setup; objective values are currency units/year."),
       shiny::p("The textbook formula optimizes product-family production quantities Y_j ",
                "for an aggregate total X*; it does not specify family-level workforce, ",
                "demand, or inventory. These are therefore shown at the aggregate level only."),
@@ -275,8 +276,19 @@ aggregate_disaggregation_ui <- function(id) {
   )
 }
 
-aggregate_disaggregation_server <- function(id, shared_aggregate) {
+aggregate_disaggregation_server <- function(id, shared_aggregate, unit_settings = ppc_default_units) {
   shiny::moduleServer(id, function(input, output, session) {
+    render_table_with_units <- function(expr, ...) {
+      code <- substitute(expr)
+      env <- parent.frame()
+      shiny::renderTable(ppc_table_units(eval(code, envir = new.env(parent = env)), unit_settings()), ...)
+    }
+    render_text_with_units <- function(expr, ...) {
+      code <- substitute(expr)
+      env <- parent.frame()
+      shiny::renderText(ppc_label(eval(code, envir = new.env(parent = env)), unit_settings()), ...)
+    }
+
     result <- shiny::reactiveVal(NULL)
     status <- shiny::reactiveVal(
       "Apply data in Aggregate Planning Data Center, then calculate disaggregation.")
@@ -318,56 +330,70 @@ aggregate_disaggregation_server <- function(id, shared_aggregate) {
     rounded <- function(d) {
       numeric_columns <- vapply(d, is.numeric, logical(1))
       d[numeric_columns] <- lapply(d[numeric_columns], function(x) round(x, 2))
+      unit_labels <- c(Demand = "Demand (units)", Working_Days = "Working Days (days)",
+        Workers = "Workers (workers)", Hired = "Hired (workers)", Fired = "Fired (workers)",
+        Regular_Production = "Regular Production (units)", Overtime = "Overtime (units)",
+        Subcontracting = "Subcontracting (units)", Total_Production = "Total Production (units)",
+        Ending_Inventory = "Ending Inventory (units)", Total_Period_Cost = "Total Period Cost (currency units)",
+        Setup_Cost = "Setup Cost (currency units/setup)", Annual_Usage = "Annual Usage (units/year)",
+        Minimum_Units = "Minimum (units/period)", Maximum_Units = "Maximum (units/period)",
+        Family_Production = "Family Production (units/period)",
+        Production_Share_Percent = "Production Share (%)",
+        Annualized_Setup_Objective_Term = "Annualized Setup Objective (currency units/year)",
+        Aggregate_Regular_Production = "Aggregate Regular Production (units)",
+        Family_Production_Total = "Family Production Total (units)",
+        Annualized_Setup_Objective = "Annualized Setup Objective (currency units/year)")
+      names(d) <- ifelse(names(d) %in% names(unit_labels), unname(unit_labels[names(d)]), names(d))
       d
     }
     cost_table <- function(r) {
       data.frame(`Cost Item` = names(r$aggregate$costs),
-                 Amount = round(unname(r$aggregate$costs), 2),
+                 `Amount (currency units)` = round(unname(r$aggregate$costs), 2),
                  check.names = FALSE, stringsAsFactors = FALSE)
     }
-    output$family_table <- shiny::renderTable({
+    output$family_table <- render_table_with_units({
       shiny::req(result())
       rounded(result()$fractional$families)
     }, striped = TRUE, bordered = TRUE)
-    output$fractional_plan <- shiny::renderTable({
+    output$fractional_plan <- render_table_with_units({
       shiny::req(result())
       rounded(result()$fractional$aggregate$plan)
     }, striped = TRUE, bordered = TRUE, spacing = "xs")
-    output$whole_plan <- shiny::renderTable({
+    output$whole_plan <- render_table_with_units({
       shiny::req(result())
       rounded(result()$whole$aggregate$plan)
     }, striped = TRUE, bordered = TRUE, spacing = "xs")
-    output$fractional_costs <- shiny::renderTable({
+    output$fractional_costs <- render_table_with_units({
       shiny::req(result())
       cost_table(result()$fractional)
     }, striped = TRUE, bordered = TRUE)
-    output$whole_costs <- shiny::renderTable({
+    output$whole_costs <- render_table_with_units({
       shiny::req(result())
       cost_table(result()$whole)
     }, striped = TRUE, bordered = TRUE)
-    output$fractional_total <- shiny::renderText({
+    output$fractional_total <- render_text_with_units({
       r <- shiny::req(result())$fractional
-      sprintf("Total Aggregate Operating Cost: %.2f | Ending Inventory: %.2f",
+      sprintf("Total Aggregate Operating Cost: %.2f currency units | Ending Inventory: %.2f units",
               r$total_cost, r$aggregate$ending_inventory)
     })
-    output$whole_total <- shiny::renderText({
+    output$whole_total <- render_text_with_units({
       r <- shiny::req(result())$whole
-      sprintf("Total Aggregate Operating Cost: %.2f | Ending Inventory: %.2f",
+      sprintf("Total Aggregate Operating Cost: %.2f currency units | Ending Inventory: %.2f units",
               r$total_cost, r$aggregate$ending_inventory)
     })
-    output$fractional_family_plan <- shiny::renderTable({
+    output$fractional_family_plan <- render_table_with_units({
       shiny::req(result())
       rounded(result()$fractional$details)
     }, striped = TRUE, bordered = TRUE, spacing = "xs")
-    output$whole_family_plan <- shiny::renderTable({
+    output$whole_family_plan <- render_table_with_units({
       shiny::req(result())
       rounded(result()$whole$details)
     }, striped = TRUE, bordered = TRUE, spacing = "xs")
-    output$fractional_objectives <- shiny::renderTable({
+    output$fractional_objectives <- render_table_with_units({
       shiny::req(result())
       rounded(result()$fractional$period_summary)
     }, striped = TRUE, bordered = TRUE)
-    output$whole_objectives <- shiny::renderTable({
+    output$whole_objectives <- render_table_with_units({
       shiny::req(result())
       rounded(result()$whole$period_summary)
     }, striped = TRUE, bordered = TRUE)
@@ -384,7 +410,7 @@ aggregate_disaggregation_server <- function(id, shared_aggregate) {
       if (diff(lim) < 1e-8) lim <- lim + c(-1, 1)
       graphics::plot(t, y1, type = "o", pch = 16, lwd = 2,
                      col = "#A78BFA", xaxt = "n", ylim = lim,
-                     xlab = "Planning Period", ylab = "Cumulative Units")
+                     xlab = "Planning Period", ylab = ppc_label("Cumulative Quantity (units)", unit_settings()))
       graphics::axis(1, at = t, labels = as.character(frac$plan$Period),
                      las = 2, cex.axis = 0.8)
       graphics::lines(t, y2, type = "o", pch = 17, lwd = 2,

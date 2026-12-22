@@ -242,6 +242,7 @@ aggregate_lp_ui <- function(id) {
     shiny::div(class = "content-panel",
       shiny::h4("1. Linear Programming Options"),
       shiny::p("First upload and apply your planning data in Aggregate Planning Data Center."),
+      shiny::p("Units: demand, production, overtime, subcontracting, idle capacity, and inventory are units; workforce is workers; working days are days; costs are currency units."),
       shiny::fluidRow(
         shiny::column(4, shiny::checkboxInput(ns("allow_overtime"), "Allow Overtime", TRUE)),
         shiny::column(4, shiny::checkboxInput(ns("allow_idle"), "Allow Idle Time", TRUE)),
@@ -249,12 +250,12 @@ aggregate_lp_ui <- function(id) {
       ),
       shiny::fluidRow(
         shiny::column(6, shiny::numericInput(ns("max_ot_fraction"),
-          "Maximum Overtime / Regular Capacity", value = 0.25, min = 0, max = 2, step = 0.05)),
+          "Maximum Overtime / Regular Capacity (ratio)", value = 0.25, min = 0, max = 2, step = 0.05)),
         shiny::column(6, shiny::numericInput(ns("idle_unit_cost"),
-          "Idle Time Cost (per unused capacity unit)", value = 10, min = 0, step = 1))
+          "Idle Time Cost (currency units / unused capacity unit)", value = 10, min = 0, step = 1))
       ),
       shiny::p("Example: 0.25 permits overtime production up to 25% of a period's regular capacity. ",
-        "Idle time is measured in unused regular-production capacity units."),
+        "Overtime limit is a dimensionless ratio. Idle time is measured in unused regular-production capacity units. Plan quantities are units, workforce is workers, and costs are currency units."),
       shiny::actionButton(ns("calculate"), "Solve LP Model", class = "btn-primary"),
       shiny::p(style = "margin-top:12px;", shiny::textOutput(ns("status")))
     ),
@@ -292,8 +293,19 @@ aggregate_lp_ui <- function(id) {
   )
 }
 
-aggregate_lp_server <- function(id, shared_aggregate) {
+aggregate_lp_server <- function(id, shared_aggregate, unit_settings = ppc_default_units) {
   shiny::moduleServer(id, function(input, output, session) {
+    render_table_with_units <- function(expr, ...) {
+      code <- substitute(expr)
+      env <- parent.frame()
+      shiny::renderTable(ppc_table_units(eval(code, envir = new.env(parent = env)), unit_settings()), ...)
+    }
+    render_text_with_units <- function(expr, ...) {
+      code <- substitute(expr)
+      env <- parent.frame()
+      shiny::renderText(ppc_label(eval(code, envir = new.env(parent = env)), unit_settings()), ...)
+    }
+
     result <- shiny::reactiveVal(NULL)
     status <- shiny::reactiveVal("Apply planning data first, then click Solve LP Model.")
     output$status <- shiny::renderText(status())
@@ -335,37 +347,48 @@ aggregate_lp_server <- function(id, shared_aggregate) {
     display_plan <- function(plan) {
       is_number <- vapply(plan, is.numeric, logical(1L))
       plan[is_number] <- lapply(plan[is_number], function(x) round(x, 2))
+      unit_labels <- c(Demand = "Demand (units)", Working_Days = "Working Days (days)",
+        Workers = "Workers (workers)", Hired = "Hired (workers)", Fired = "Fired (workers)",
+        Regular_Capacity = "Regular Capacity (units)", Regular_Production = "Regular Production (units)",
+        Unused_Regular_Capacity = "Unused Regular Capacity (units)", Overtime = "Overtime (units)",
+        Subcontracting = "Subcontracting (units)", Total_Production = "Total Production (units)",
+        Idle_Capacity = "Idle Capacity (units)", Ending_Inventory = "Ending Inventory (units)", Hiring_Cost = "Hiring Cost (currency units)",
+        Firing_Cost = "Firing Cost (currency units)", Holding_Cost = "Holding Cost (currency units)",
+        Regular_Cost = "Regular Cost (currency units)", Overtime_Cost = "Overtime Cost (currency units)",
+        Subcontracting_Cost = "Subcontracting Cost (currency units)", Idle_Cost = "Idle Cost (currency units)",
+        Total_Period_Cost = "Total Period Cost (currency units)")
+      names(plan) <- ifelse(names(plan) %in% names(unit_labels), unname(unit_labels[names(plan)]), names(plan))
       plan
     }
     display_costs <- function(r) {
       data.frame(`Cost Item` = names(r$costs),
-                 `Amount` = round(unname(r$costs), 2),
+                 `Amount (currency units)` = round(unname(r$costs), 2),
                  check.names = FALSE, stringsAsFactors = FALSE)
     }
-    output$fractional_plan <- shiny::renderTable({
+    output$fractional_plan <- render_table_with_units({
       r <- shiny::req(result())
       display_plan(r$fractional$plan)
     }, striped = TRUE, bordered = TRUE, spacing = "xs")
-    output$whole_plan <- shiny::renderTable({
+    output$whole_plan <- render_table_with_units({
       r <- shiny::req(result())
       display_plan(r$whole$plan)
     }, striped = TRUE, bordered = TRUE, spacing = "xs")
-    output$fractional_costs <- shiny::renderTable({
+    output$fractional_costs <- render_table_with_units({
       r <- shiny::req(result())
       display_costs(r$fractional)
     }, striped = TRUE, bordered = TRUE)
-    output$whole_costs <- shiny::renderTable({
+    output$whole_costs <- render_table_with_units({
       r <- shiny::req(result())
       display_costs(r$whole)
     }, striped = TRUE, bordered = TRUE)
-    output$fractional_total <- shiny::renderText({
+    output$fractional_total <- render_text_with_units({
       r <- shiny::req(result())$fractional
-      sprintf("Total Cost: %.2f | Ending Inventory: %.2f (target >= %.2f)",
+      sprintf("Total Cost: %.2f currency units | Ending Inventory: %.2f units (target >= %.2f units)",
               r$total_cost, r$ending_inventory, r$target_inventory)
     })
-    output$whole_total <- shiny::renderText({
+    output$whole_total <- render_text_with_units({
       r <- shiny::req(result())$whole
-      sprintf("Total Cost: %.2f | Ending Inventory: %.2f (target >= %.2f)",
+      sprintf("Total Cost: %.2f currency units | Ending Inventory: %.2f units (target >= %.2f units)",
               r$total_cost, r$ending_inventory, r$target_inventory)
     })
     output$comparison_plot <- shiny::renderPlot({
@@ -377,7 +400,7 @@ aggregate_lp_server <- function(id, shared_aggregate) {
       ylim <- range(c(0, y_fractional, y_whole, y_demand), finite = TRUE)
       graphics::plot(x, y_fractional, type = "o", pch = 16, lwd = 2,
         col = "#A78BFA", xaxt = "n", xlab = "Planning Period",
-        ylab = "Cumulative Units", ylim = ylim,
+        ylab = ppc_label("Cumulative Quantity (units)", unit_settings()), ylim = ylim,
         main = "Cumulative Production vs. Net Demand")
       graphics::axis(1, at = x, labels = r$fractional$plan$Period,
         las = 2, cex.axis = if (length(x) > 9) 0.7 else 0.9)

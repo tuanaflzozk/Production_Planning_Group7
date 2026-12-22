@@ -11,16 +11,16 @@ aggregate_data_ui <- function(id) {
         "Upload period demand and working days, enter plant and cost information, and apply a common dataset to all aggregate planning methods.")),
     shiny::div(class = "content-panel",
       shiny::h4("1. Upload Planning Data"),
-      shiny::p("Upload a CSV or Excel file containing columns for period, demand, and working days. The first worksheet is used for Excel files."),
+      shiny::p("Upload a CSV or Excel file with period, demand (units required in that period), and working days (days in that period). The first worksheet is used for Excel files."),
       shiny::fileInput(ns("planning_file"), "Choose CSV or Excel File", accept = c(".csv", ".xlsx", ".xls")),
-      shiny::p("Period names can be edited after uploading. Separate names with commas."),
+      shiny::p("Demand is measured in product units per planning period. Working Days is measured in days per planning period. Period names can be edited after uploading."),
       shiny::uiOutput(ns("period_editor")),
       shiny::tableOutput(ns("data_preview"))
     ),
     shiny::div(class = "content-panel",
       shiny::h4("2. Plant Data"),
       shiny::fluidRow(
-        shiny::column(4, shiny::numericInput(ns("start_workers"), "Starting Workforce", 10, min = 0, step = 1)),
+        shiny::column(4, shiny::numericInput(ns("start_workers"), "Starting Workforce (workers)", 10, min = 0, step = 1)),
         shiny::column(4, shiny::numericInput(ns("start_inventory"), "Starting Inventory (units)", 0, min = 0)),
         shiny::column(4, shiny::numericInput(ns("end_inventory"), "Required Ending Inventory (units)", 0, min = 0))
       ),
@@ -32,23 +32,23 @@ aggregate_data_ui <- function(id) {
         shiny::numericInput(ns("k_direct"), "K (units per worker per day)", 1, min = 0.000001)),
       shiny::conditionalPanel(condition = sprintf("input['%s'] == 'history'", ns("k_method")),
         shiny::fluidRow(
-          shiny::column(4, shiny::numericInput(ns("past_units"), "Historical Units Produced", 1000, min = 0)),
-          shiny::column(4, shiny::numericInput(ns("past_workers"), "Historical Workers", 10, min = 1)),
-          shiny::column(4, shiny::numericInput(ns("past_days"), "Historical Working Days", 20, min = 1))
+          shiny::column(4, shiny::numericInput(ns("past_units"), "Historical Production (units)", 1000, min = 0)),
+          shiny::column(4, shiny::numericInput(ns("past_workers"), "Historical Workforce (workers)", 10, min = 1)),
+          shiny::column(4, shiny::numericInput(ns("past_days"), "Historical Working Days (days)", 20, min = 1))
         )),
       shiny::verbatimTextOutput(ns("k_summary"))
     ),
     shiny::div(class = "content-panel",
       shiny::h4("3. Cost Inputs"),
       shiny::fluidRow(
-        shiny::column(4, shiny::numericInput(ns("hire_cost"), "Hiring Cost (per worker)", 100, min = 0)),
-        shiny::column(4, shiny::numericInput(ns("fire_cost"), "Firing Cost (per worker)", 150, min = 0)),
-        shiny::column(4, shiny::numericInput(ns("hold_cost"), "Holding Cost (per unit per period)", 2, min = 0))
+        shiny::column(4, shiny::numericInput(ns("hire_cost"), "Hiring Cost (currency units / worker)", 100, min = 0)),
+        shiny::column(4, shiny::numericInput(ns("fire_cost"), "Firing Cost (currency units / worker)", 150, min = 0)),
+        shiny::column(4, shiny::numericInput(ns("hold_cost"), "Holding Cost (currency units / unit / period)", 2, min = 0))
       ),
       shiny::fluidRow(
-        shiny::column(4, shiny::numericInput(ns("regular_cost"), "Regular Time Cost (per unit)", 10, min = 0)),
-        shiny::column(4, shiny::numericInput(ns("overtime_cost"), "Overtime Cost (per unit)", 15, min = 0)),
-        shiny::column(4, shiny::numericInput(ns("subcontract_cost"), "Subcontracting Cost (per unit)", 20, min = 0))
+        shiny::column(4, shiny::numericInput(ns("regular_cost"), "Regular Time Cost (currency units / unit produced)", 10, min = 0)),
+        shiny::column(4, shiny::numericInput(ns("overtime_cost"), "Overtime Cost (currency units / unit produced)", 15, min = 0)),
+        shiny::column(4, shiny::numericInput(ns("subcontract_cost"), "Subcontracting Cost (currency units / unit)", 20, min = 0))
       ),
       shiny::actionButton(ns("apply_data"), "Apply Aggregate Planning Data", class = "btn-primary"),
       shiny::p(style = "margin-top:12px;", shiny::textOutput(ns("apply_status")))
@@ -56,8 +56,19 @@ aggregate_data_ui <- function(id) {
   )
 }
 
-aggregate_data_server <- function(id, shared_aggregate) {
+aggregate_data_server <- function(id, shared_aggregate, unit_settings = ppc_default_units) {
   shiny::moduleServer(id, function(input, output, session) {
+    render_table_with_units <- function(expr, ...) {
+      code <- substitute(expr)
+      env <- parent.frame()
+      shiny::renderTable(ppc_table_units(eval(code, envir = new.env(parent = env)), unit_settings()), ...)
+    }
+    render_text_with_units <- function(expr, ...) {
+      code <- substitute(expr)
+      env <- parent.frame()
+      shiny::renderText(ppc_label(eval(code, envir = new.env(parent = env)), unit_settings()), ...)
+    }
+
     imported <- shiny::reactive({
       shiny::req(input$planning_file)
       path <- input$planning_file$datapath
@@ -80,8 +91,8 @@ aggregate_data_server <- function(id, shared_aggregate) {
         if (length(hit)) hit[[1]] else fallback
       }
       p <- locate(c("period", "periodname", "month", "week"), 1L)
-      d <- locate(c("demand", "demandforecast", "forecast", "forecastdemand"), 2L)
-      w <- locate(c("workingdays", "workdays", "days", "workingday"), 3L)
+      d <- locate(c("demand", "demandunits", "demandunitsperiod", "demandunitsperperiod", "demandforecast", "forecast", "forecastdemand"), 2L)
+      w <- locate(c("workingdays", "workingdaysdays", "workingdaysperiod", "workingdaysdaysperiod", "workdays", "days", "workingday"), 3L)
       if (length(unique(c(p,d,w))) != 3L) stop("Could not identify distinct period, demand, and working-days columns.")
       result <- data.frame(
         period = trimws(as.character(raw[[p]])),
@@ -115,7 +126,11 @@ aggregate_data_server <- function(id, shared_aggregate) {
       d
     })
 
-    output$data_preview <- shiny::renderTable({ edited_data() }, striped = TRUE, bordered = TRUE)
+    output$data_preview <- render_table_with_units({
+      d <- edited_data()
+      names(d) <- c("Period", "Demand (units / period)", "Working Days (days / period)")
+      d
+    }, striped = TRUE, bordered = TRUE)
 
     effective_k <- shiny::reactive({
       k <- if (identical(input$k_method, "history")) {
@@ -125,7 +140,7 @@ aggregate_data_server <- function(id, shared_aggregate) {
         "Productivity K must be greater than zero."))
       k
     })
-    output$k_summary <- shiny::renderText(sprintf("Productivity K = %.4f units / worker / day", effective_k()))
+    output$k_summary <- render_text_with_units(sprintf("Productivity K = %.4f units / worker / working day", effective_k()))
 
     status <- shiny::reactiveVal("Upload a planning file and click Apply Aggregate Planning Data.")
     output$apply_status <- shiny::renderText(status())

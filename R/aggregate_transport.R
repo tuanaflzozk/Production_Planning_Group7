@@ -360,7 +360,7 @@ aggregate_transport_ui <- function(id) {
     shiny::div(class = "content-panel",
       shiny::h4("1. Workforce and Source Capacities"),
       shiny::p("Upload and apply planning data in Aggregate Planning Data Center first."),
-      shiny::radioButtons(ns("workforce_mode"), "Workforce Basis",
+      shiny::radioButtons(ns("workforce_mode"), "Workforce Basis (workers)",
         choices = c("Calculated Level Workforce (fractional)" = "level",
                     "Constant Starting Workforce" = "constant",
                     "Custom Workforce for Every Period" = "custom"),
@@ -374,12 +374,13 @@ aggregate_transport_ui <- function(id) {
       ),
       shiny::fluidRow(
         shiny::column(6, shiny::numericInput(ns("overtime_fraction"),
-          "Overtime Capacity / Regular Capacity", 0.25,
+          "Overtime Capacity / Regular Capacity (ratio)", 0.25,
           min = 0, max = 2, step = 0.05)),
         shiny::column(6, shiny::numericInput(ns("subcontract_limit"),
-          "Maximum Subcontracting Units per Period", 1000000,
+          "Maximum Subcontracting Quantity (units / period)", 1000000,
           min = 0, step = 100))
       ),
+      shiny::p("Custom workforce values are workers per period. Overtime capacity is a dimensionless ratio; subcontracting capacity is units per period. Production and shipment quantities are units, and costs are currency units."),
       shiny::p("A source can supply its own period or a later period, never an earlier one. " ,
         "Unused regular, overtime, and subcontract capacity is permitted."),
       shiny::actionButton(ns("calculate"), "Calculate Transportation Plans", class = "btn-primary"),
@@ -443,8 +444,19 @@ aggregate_transport_ui <- function(id) {
   )
 }
 
-aggregate_transport_server <- function(id, shared_aggregate) {
+aggregate_transport_server <- function(id, shared_aggregate, unit_settings = ppc_default_units) {
   shiny::moduleServer(id, function(input, output, session) {
+    render_table_with_units <- function(expr, ...) {
+      code <- substitute(expr)
+      env <- parent.frame()
+      shiny::renderTable(ppc_table_units(eval(code, envir = new.env(parent = env)), unit_settings()), ...)
+    }
+    render_text_with_units <- function(expr, ...) {
+      code <- substitute(expr)
+      env <- parent.frame()
+      shiny::renderText(ppc_label(eval(code, envir = new.env(parent = env)), unit_settings()), ...)
+    }
+
     status <- shiny::reactiveVal("Apply planning data, then calculate transportation plans.")
     results <- shiny::reactiveVal(NULL)
     output$status <- shiny::renderText(status())
@@ -454,7 +466,7 @@ aggregate_transport_server <- function(id, shared_aggregate) {
       level <- aggregate_transport_level_workers(dat)
       if (identical(input$workforce_mode, "custom")) {
         shiny::textInput(session$ns("custom_workers"),
-          "Workforce by Period (comma-separated, fractional values allowed)",
+          "Workforce by Period (workers; comma-separated, fractional values allowed)",
           value = paste(round(level, 4), collapse = ", "), width = "100%")
       } else if (identical(input$workforce_mode, "constant")) {
         shiny::p(sprintf("Workers per period: %.3f (starting workforce)",
@@ -517,50 +529,63 @@ aggregate_transport_server <- function(id, shared_aggregate) {
     format_table <- function(df) {
       nums <- vapply(df, is.numeric, logical(1L))
       df[nums] <- lapply(df[nums], function(x) round(x, 2))
+      unit_labels <- c(Demand = "Demand (units)", Working_Days = "Working Days (days)",
+        Workers = "Workers (workers)", Hired = "Hired (workers)", Fired = "Fired (workers)",
+        Regular_Capacity = "Regular Capacity (units)", Regular_Production = "Regular Production (units)",
+        Unused_Regular_Capacity = "Unused Regular Capacity (units)", Overtime = "Overtime (units)",
+        Subcontracting = "Subcontracting (units)", Total_Production = "Total Production (units)",
+        Ending_Inventory = "Ending Inventory (units)", Hiring_Cost = "Hiring Cost (currency units)",
+        Firing_Cost = "Firing Cost (currency units)", Holding_Cost = "Holding Cost (currency units)",
+        Regular_Cost = "Regular Cost (currency units)", Overtime_Cost = "Overtime Cost (currency units)",
+        Subcontracting_Cost = "Subcontracting Cost (currency units)",
+        Total_Period_Cost = "Total Period Cost (currency units)", Units = "Allocated Quantity (units)",
+        Unit_Cost_Including_Carry = "Unit Cost Including Carry (currency units/unit)",
+        Allocation_Cost = "Allocation Cost (currency units)")
+      names(df) <- ifelse(names(df) %in% names(unit_labels), unname(unit_labels[names(df)]), names(df))
       df
     }
     costs_table <- function(r) {
       data.frame(`Cost Item` = names(r$costs),
-        `Amount` = round(unname(r$costs), 2),
+        `Amount (currency units)` = round(unname(r$costs), 2),
         check.names = FALSE, stringsAsFactors = FALSE)
     }
-    output$method_comparison <- shiny::renderTable({
+    output$method_comparison <- render_table_with_units({
       r <- shiny::req(results())
       methods <- c("northwest", "cheapest", "optimal")
       labels <- c("North-West Corner", "Cheapest Cell First", "Optimal LP")
       data.frame(Method = labels,
-        `Fractional Workforce Cost` = round(vapply(methods,
+        `Fractional Workforce Cost (currency units)` = round(vapply(methods,
           function(m) r$fractional[[m]]$total_cost, numeric(1L)), 2),
-        `Whole Workforce Cost` = round(vapply(methods,
+        `Whole Workforce Cost (currency units)` = round(vapply(methods,
           function(m) r$whole[[m]]$total_cost, numeric(1L)), 2),
         check.names = FALSE)
     }, striped = TRUE, bordered = TRUE)
-    output$fractional_plan <- shiny::renderTable({
+    output$fractional_plan <- render_table_with_units({
       format_table(selected()$fractional$plan)
     }, striped = TRUE, bordered = TRUE, spacing = "xs")
-    output$whole_plan <- shiny::renderTable({
+    output$whole_plan <- render_table_with_units({
       format_table(selected()$whole$plan)
     }, striped = TRUE, bordered = TRUE, spacing = "xs")
-    output$fractional_costs <- shiny::renderTable({
+    output$fractional_costs <- render_table_with_units({
       costs_table(selected()$fractional)
     }, striped = TRUE, bordered = TRUE)
-    output$whole_costs <- shiny::renderTable({
+    output$whole_costs <- render_table_with_units({
       costs_table(selected()$whole)
     }, striped = TRUE, bordered = TRUE)
-    output$fractional_total <- shiny::renderText({
+    output$fractional_total <- render_text_with_units({
       r <- selected()$fractional
-      sprintf("Total Cost: %.2f | Ending Inventory: %.2f (target >= %.2f)",
+      sprintf("Total Cost: %.2f currency units | Ending Inventory: %.2f units (target >= %.2f units)",
               r$total_cost, r$ending_inventory, r$target_inventory)
     })
-    output$whole_total <- shiny::renderText({
+    output$whole_total <- render_text_with_units({
       r <- selected()$whole
-      sprintf("Total Cost: %.2f | Ending Inventory: %.2f (target >= %.2f)",
+      sprintf("Total Cost: %.2f currency units | Ending Inventory: %.2f units (target >= %.2f units)",
               r$total_cost, r$ending_inventory, r$target_inventory)
     })
-    output$fractional_shipments <- shiny::renderTable({
+    output$fractional_shipments <- render_table_with_units({
       format_table(selected()$fractional$shipments)
     }, striped = TRUE, bordered = TRUE, spacing = "xs")
-    output$whole_shipments <- shiny::renderTable({
+    output$whole_shipments <- render_table_with_units({
       format_table(selected()$whole$shipments)
     }, striped = TRUE, bordered = TRUE, spacing = "xs")
     output$comparison_plot <- shiny::renderPlot({
@@ -573,7 +598,7 @@ aggregate_transport_server <- function(id, shared_aggregate) {
       if (diff(bounds) < 1e-10) bounds <- bounds + c(-1, 1)
       graphics::plot(x, yf, type = "o", pch = 16, lwd = 2,
         col = "#A78BFA", xaxt = "n", xlab = "Planning Period",
-        ylab = "Cumulative Units", ylim = bounds,
+        ylab = ppc_label("Cumulative Quantity (units)", unit_settings()), ylim = bounds,
         main = "Cumulative Production vs. Net Demand")
       graphics::axis(1, at = x, labels = r$fractional$plan$Period,
         las = 2, cex.axis = if (length(x) > 9L) 0.7 else 0.9)

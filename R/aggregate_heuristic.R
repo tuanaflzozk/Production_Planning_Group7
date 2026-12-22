@@ -183,7 +183,8 @@ aggregate_heuristic_ui <- function(id) {
       shiny::div(class = "top-tag", "AGGREGATE PLANNING"),
       shiny::h2("Heuristic Plans"),
       shiny::p(class = "page-description",
-        "Compare chase, level, and user-defined mixed workforce plans using the common Aggregate Planning Data Center.")),
+        "Compare chase, level, and user-defined mixed workforce plans using the common Aggregate Planning Data Center."),
+      shiny::p("Units: demand, production, and inventory are product units; workforce, hired, and fired are workers; working time is days; cost amounts are currency units.")),
     shiny::div(class = "content-panel",
       shiny::h4("1. Select Planning Method"),
       shiny::selectInput(ns("method"), "Heuristic Method",
@@ -248,8 +249,19 @@ aggregate_heuristic_ui <- function(id) {
   )
 }
 
-aggregate_heuristic_server <- function(id, shared_aggregate) {
+aggregate_heuristic_server <- function(id, shared_aggregate, unit_settings = ppc_default_units) {
   shiny::moduleServer(id, function(input, output, session) {
+    render_table_with_units <- function(expr, ...) {
+      code <- substitute(expr)
+      env <- parent.frame()
+      shiny::renderTable(ppc_table_units(eval(code, envir = new.env(parent = env)), unit_settings()), ...)
+    }
+    render_text_with_units <- function(expr, ...) {
+      code <- substitute(expr)
+      env <- parent.frame()
+      shiny::renderText(ppc_label(eval(code, envir = new.env(parent = env)), unit_settings()), ...)
+    }
+
     output$mixed_controls <- shiny::renderUI({
       if (!identical(input$method, "mixed")) return(NULL)
       d <- shared_aggregate()
@@ -281,6 +293,14 @@ aggregate_heuristic_server <- function(id, shared_aggregate) {
     format_table <- function(x) {
       numeric_cols <- vapply(x, is.numeric, logical(1))
       x[numeric_cols] <- lapply(x[numeric_cols], function(y) round(y, 2))
+      unit_labels <- c(Demand = "Demand (units)", Working_Days = "Working Days (days)",
+        Workers = "Workers (workers)", Hired = "Hired (workers)", Fired = "Fired (workers)",
+        Regular_Production = "Regular Production (units)", Overtime = "Overtime (units)",
+        Subcontracting = "Subcontracting (units)", Ending_Inventory = "Ending Inventory (units)",
+        Hiring_Cost = "Hiring Cost (currency units)", Firing_Cost = "Firing Cost (currency units)",
+        Regular_Cost = "Regular Cost (currency units)", Holding_Cost = "Holding Cost (currency units)",
+        Total_Period_Cost = "Total Period Cost (currency units)")
+      names(x) <- ifelse(names(x) %in% names(unit_labels), unname(unit_labels[names(x)]), names(x))
       x
     }
     # Keep the primary comparison concise; the full original plan is accessible
@@ -288,37 +308,37 @@ aggregate_heuristic_server <- function(id, shared_aggregate) {
     compact_plan <- function(full_plan) {
       x <- full_plan[c("Period", "Demand", "Workers", "Hired", "Fired",
                        "Regular_Production", "Ending_Inventory", "Total_Period_Cost")]
-      names(x) <- c("Period", "Demand", "Workers", "Hired", "Fired",
-                    "Production", "Inventory", "Period Cost")
+      names(x) <- c("Period", "Demand (units)", "Workers (workers)", "Hired (workers)", "Fired (workers)",
+                    "Production (units)", "Inventory (units)", "Period Cost (currency units)")
       format_table(x)
     }
-    output$fractional_plan <- shiny::renderTable({
+    output$fractional_plan <- render_table_with_units({
       compact_plan(result()$fractional$plan)
     }, striped = TRUE, bordered = TRUE, spacing = "xs")
-    output$whole_plan <- shiny::renderTable({
+    output$whole_plan <- render_table_with_units({
       compact_plan(result()$whole$plan)
     }, striped = TRUE, bordered = TRUE, spacing = "xs")
-    output$fractional_full_plan <- shiny::renderTable({
+    output$fractional_full_plan <- render_table_with_units({
       format_table(result()$fractional$plan)
     }, striped = TRUE, bordered = TRUE, spacing = "xs")
-    output$whole_full_plan <- shiny::renderTable({
+    output$whole_full_plan <- render_table_with_units({
       format_table(result()$whole$plan)
     }, striped = TRUE, bordered = TRUE, spacing = "xs")
     cost_table <- function(res) data.frame(
       `Cost Item` = names(res$costs),
-      `Amount` = round(unname(res$costs), 2),
+      `Amount (currency units)` = round(unname(res$costs), 2),
       check.names = FALSE
     )
-    output$fractional_costs <- shiny::renderTable(cost_table(result()$fractional), striped = TRUE)
-    output$whole_costs <- shiny::renderTable(cost_table(result()$whole), striped = TRUE)
-    output$fractional_total <- shiny::renderText({
+    output$fractional_costs <- render_table_with_units(cost_table(result()$fractional), striped = TRUE)
+    output$whole_costs <- render_table_with_units(cost_table(result()$whole), striped = TRUE)
+    output$fractional_total <- render_text_with_units({
       r <- result()$fractional
-      sprintf("Total Cost: %.2f | Ending Inventory: %.2f (minimum required: %.2f)",
+      sprintf("Total Cost: %.2f currency units | Ending Inventory: %.2f units (minimum required: %.2f units)",
               r$total_cost, r$ending_inventory, r$target_inventory)
     })
-    output$whole_total <- shiny::renderText({
+    output$whole_total <- render_text_with_units({
       r <- result()$whole
-      sprintf("Total Cost: %.2f | Ending Inventory: %.2f (minimum required: %.2f)",
+      sprintf("Total Cost: %.2f currency units | Ending Inventory: %.2f units (minimum required: %.2f units)",
               r$total_cost, r$ending_inventory, r$target_inventory)
     })
     output$comparison_plot <- shiny::renderPlot({
@@ -329,7 +349,7 @@ aggregate_heuristic_server <- function(id, shared_aggregate) {
       y3 <- r$fractional$cumulative_net_demand
       yr <- range(c(0, y1, y2, y3), finite = TRUE)
       graphics::plot(x, y1, type = "o", col = "#A78BFA", pch = 16, lwd = 2,
-                     xlab = "Planning Period", ylab = "Cumulative Units",
+                     xlab = "Planning Period", ylab = ppc_label("Cumulative Quantity (units)", unit_settings()),
                      xaxt = "n", ylim = yr, main = "Cumulative Production and Net Demand")
       graphics::axis(1, at = x, labels = r$fractional$plan$Period, las = 2,
                      cex.axis = if (length(x) > 9) 0.7 else 0.9)
